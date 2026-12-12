@@ -41,10 +41,14 @@
 | 12-28 13:00 | simsue_safeharbor_short.mp4 | NurpeeIUhDg |
 | 12-29 10:00 | simsue_washsale_short.mp4 | KHV-tUCORAA |
 | 12-29 13:00 | simsue_gambling_short.mp4 | zvn0wc85m1A |
+| 12-30 10:00 | simsue_qcd2026_short.mp4 | 7baz9_6GyQM |
+| 12-30 13:00 | simsue_trustbracket_short.mp4 | jLzFieIaN4g |
+| 12-31 10:00 | simsue_tips_short.mp4 | 9gXkH0hdiHI |
+| 12-31 13:00 | simsue_overtime_short.mp4 | CSmW_LQtRyM |
 - 조건: 아동용 아님 · 검사 "발견된 문제가 없습니다" · 설명에 출처·가정·"Not tax advice" 유지.
 - 12-26 10:00은 3:03 롱폼(1080×1920), 나머지는 40~54초 숏폼.
 
-## 4. 남은 보류 큐 (36편) — 다음 B 슬롯은 12-30 10:00부터 2편/일로 이어가면 된다
+## 4. 남은 보류 큐 (36편) — 다음 B 슬롯은 2027-01-01 10:00부터 2편/일로 이어가면 된다
 - `simsue_1099_short.mp4` — The 15.3% a W-2 Never Shows You.
 - `simsue_1099da_short.mp4` — Your Exchange Reports the Sale. You Report the Basis.
 - `simsue_529roth_short.mp4` — Three Clocks Before the Transfer
