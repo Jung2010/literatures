@@ -48,3 +48,16 @@ DAO 실측: oracle=`arkadiko-oracle-v2-3`, 나머지는 위 버전과 일치.
 - 배포 파라미터: `redemption-fee-min/max = 3000/9000 bps`(30~90%), `liquidation-ratio` wstx/stSTX 14000·xBTC 13000, `stability-fee` 400bps, `min-debt` 500 USDA, `max-debt` wstx 1M·stSTX 5M·xBTC 1M.
 - 온체인 잔액: vaults-pool-active = wSTX 245,300 · stSTX 19,215 · xBTC 0.104 / vaults-pool-liq USDA 0.0016 / fees pool USDA 1,289. **스테이킹 풀이 사실상 비어 있어 청산 실행 자체가 불가**(burn-usda 잔액 부족) — 프로토콜은 사실상 청산 불능 상태로 운용 중. 이는 코드 결함이 아니라 운용 상태.
 - 최신 버전은 스스로 버그를 고쳐온 이력(v1-1→v1-2 max-debt 경계·min-debt에 fee 포함, v1-2→v1-3 비율검사 fee 이중계상 수정, manager v1-2 redemption last-block 클램프).
+
+## 온체인 불변식 실측 (12-13 02:2x KST, read-only)
+- 정렬 연결리스트: STX 44·stSTX 64·xBTC 1·sBTC 2 vault, **전부 walk=total 일치**(고립 없음).
+- `total-debt` == Σ vault.debt: STX 18.227313 / stSTX 280,137.004 / xBTC 53.153 / sBTC 20,500.976 (전부 일치).
+- 지급권한: operations-v1-3·manager-v1-2·pool-liq-v1-2 mint/burn true, 구버전(v1-1/v1-2) false — 버전 전환 정상.
+- wstx `protocol-addresses` 라이브 값 11개(manager-v1-1/v1-2, operations-v1-1/v1-2/v1-3, pool-active, pool-fees, pool-liq-v1-1/v1-2/v1-3, stacker-payer) — **소스 init의 v1-1 목록은 낡았지만 DAO owner가 set-protocol-addresses로 갱신해 둠**. 따라서 청산 시 manager→pool-liq wstx 전송은 "Other" 분기(단순 ft-transfer)로 정상.
+- 이상 징후: pool-active 보유량 vs Σvault.collateral 불일치(예: stSTX 19,215 vs 2,028,594 / sBTC 0.146 vs 0.77). **가장 큰 vault 소유자가 배포자 본인 주소(SP2C2…)** → v2는 팀 테스트 vault 중심으로 운용된 상태로 판단. 실사용 TVL은 pool 보유량(≈ wSTX 245k·stSTX 19k·sBTC 0.15) 수준.
+- 스테이빌리티 풀 USDA 잔액 0.0016 → 청산 실행 자체 불가(코드 결함 아님, 운용 상태).
+
+## 결론(1차)
+- 물질적 결함 미발견. 코드는 최근까지 스스로 버그를 고쳐온 이력이 있고, 라이브 값도 정합.
+- 남은 유효 가설은 "풀 고갈 극한에서의 fragment 스케일"(repo의 MIN_POOL_USDA 가드가 배포본에 없음) 하나뿐이며, 청산으로 풀을 고갈시켜야 도달 가능해 자금 탈취로 이어지지 않음(DoS/경제 설계 영역).
+- 다음 슬롯 권고: (1) Clarinet simnet 하네스로 pool-liq 회계 퍼즈(현재 clarinet 4.3.0 `work/e26/bin/clarinet` 설치됨) (2) StackingDAO는 볼트 상한 $2.8k로 후순위 (3) AIBTC 신규 공고 감시가 여전히 즉시 현금화 확률 최상.
