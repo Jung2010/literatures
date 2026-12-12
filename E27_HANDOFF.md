@@ -45,6 +45,15 @@
   non-KYC launches: Rysk Finance (12-03, $150k, but **no verified source / no contract repo** → not
   workable), Lido Lend (11-27, $2M), Metric (11-10, $500k).
 
+## 2b. Watch tooling built this run (use it, don't rebuild it)
+- `tools/cycle_check.py` — one line per cycle: new AIBTC bounties, our entry statuses, new Hermetica
+  deployments (re-audit trigger), and any Immunefi no-KYC program added/dropped. State in
+  `state/e27_cycle.json`. Run it every ~5 min; it prints nothing when nothing changed.
+- `tools/slot_watch.py` — AIBTC + Hermetica book values (total/net assets, supply, share price,
+  reserve sUSDh/vault sBTC, claim-id) with price-move and new-claim flags.
+- `docs/clarity-audit-checklist.md` — the authorization/accounting checklist distilled from the
+  Arkadiko and Hermetica passes; read it before starting any new Clarity program.
+
 ## 3. Rules reminder that actually bit this run
 - Artifacts go to this repo only (`work/` and `/tmp` are out of bounds for new files; the git clone
   itself lives under work/ but everything committed lands here).
