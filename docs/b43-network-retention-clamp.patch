@@ -1,0 +1,141 @@
+From 2716b90aa6bd2c31079e551cf2bfceead6c845d9 Mon Sep 17 00:00:00 2001
+From: SIMSUE B <simsue1234@gmail.com>
+Date: Sun, 13 Dec 2026 04:03:37 +0900
+Subject: [PATCH] network: read the whole retained ledger window, clamp a start
+ ledger the RPC no longer holds
+
+The published tracker showed 'No receipts indexed yet.' for a structural reason:
+the workflow scanned latest-1000 ledgers (~1.4h), and the RPC keeps ~7 days and
+answers an older start ledger with 'startLedger must be within the ledger range:
+A - B'. The scanner now retries once inside that range and logs the clamp, so the
+cron cannot die on a retried/stale window; the workflow asks for START_LEDGER=1
+(everything retained).
+
+Verified live 2026-12-13 04:12 KST against soroban-testnet: clamp to 6094752,
+latest 6215711, 1 page, 0 receipts. There are no receipt events for either merchant
+inside the retained range at all, so widening the window alone will not fill the
+page: the 12-10 snapshot's 10 records are past retention, and fresh testnet
+payments are what would make the public page show data.
+---
+ .github/workflows/network.yml |  5 ++++
+ src/network-index.js          | 26 ++++++++++++++++++--
+ test/network-index.test.js    | 45 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 74 insertions(+), 2 deletions(-)
+
+diff --git a/.github/workflows/network.yml b/.github/workflows/network.yml
+index 8081ee2..9412766 100644
+--- a/.github/workflows/network.yml
++++ b/.github/workflows/network.yml
+@@ -23,7 +23,12 @@ jobs:
+           cache: npm
+       - run: npm ci
+       # No key and no account are needed to read events; the scan is the whole job.
++      # START_LEDGER=1 asks for the whole retained window; the scanner clamps it to the
++      # oldest ledger the RPC still holds (its window slides), so the tracker reads about
++      # a week of receipts instead of the default last 1,000 ledgers (~1.4 hours).
+       - run: npm run network
++        env:
++          START_LEDGER: '1'
+       - name: Commit the snapshot when it changed
+         run: |
+           git config user.name 'orbit-meter-bot'
+diff --git a/src/network-index.js b/src/network-index.js
+index 550fc63..27abd84 100644
+--- a/src/network-index.js
++++ b/src/network-index.js
+@@ -274,7 +274,21 @@ export async function scanNetwork({
+   const S = server || new rpc.Server(rpcUrl);
+ 
+   const latest = await S.getLatestLedger();
+-  const from = startLedger ?? Math.max(Number(latest.sequence) - 1000, 0);
++  let from = startLedger ?? Math.max(Number(latest.sequence) - 1000, 0);
++  // `from: 0` means "everything the RPC still keeps", but the retained range moves:
++  // soroban-testnet answers a start ledger older than its window with
++  // "startLedger must be within the ledger range: A - B". Clamping to that range is
++  // the difference between a tracker that reads the whole week and a cron that dies.
++  const RANGE = /startLedger must be within the ledger range:\s*(\d+)\s*-\s*(\d+)/;
++  const clampToRetained = (err) => {
++    const m = RANGE.exec(String(err?.message || err));
++    if (!m) return false;
++    const oldest = Number(m[1]);
++    const newest = Number(m[2]);
++    from = Math.min(Math.max(from, oldest), newest);
++    log(`[network] start ledger outside the RPC's retained range (${oldest}-${newest}); using ${from}`);
++    return true;
++  };
+ 
+   const records = [];
+   let cursor = null;
+@@ -290,7 +304,15 @@ export async function scanNetwork({
+     if (cursor) req.cursor = cursor;
+     else req.startLedger = from;
+ 
+-    const page = await S.getEvents(req);
++    let page;
++    try {
++      page = await S.getEvents(req);
++    } catch (err) {
++      // Only the very first request carries a start ledger, so this retry happens once.
++      if (cursor || !clampToRetained(err)) throw err;
++      req.startLedger = from;
++      page = await S.getEvents(req);
++    }
+     pages += 1;
+     for (const ev of page.events || []) {
+       const rec = decodeReceiptEvent(ev, { contracts: list });
+diff --git a/test/network-index.test.js b/test/network-index.test.js
+index b6de70e..1012378 100644
+--- a/test/network-index.test.js
++++ b/test/network-index.test.js
+@@ -239,3 +239,48 @@ test('serves the network snapshot at /network', async () => {
+     server.close();
+   }
+ });
++
++test('a start ledger older than the RPC keeps is clamped to the retained range', async () => {
++  const calls = [];
++  const server = {
++    getLatestLedger: async () => ({ sequence: 6215692 }),
++    getEvents: async (req) => {
++      calls.push({ ...req });
++      if (req.startLedger < 6094733) {
++        // Exactly what soroban-testnet answers for a ledger it no longer holds.
++        throw new Error('startLedger must be within the ledger range: 6094733 - 6215692');
++      }
++      return { events: [plainEvent({ id: '1', ledger: 6094800 })], cursor: 'c1' };
++    },
++  };
++  const lines = [];
++  const { records, pages } = await scanNetwork({
++    contracts: [{ contractId: MERCHANT_A }],
++    server,
++    startLedger: 0,
++    pageSize: 200,
++    log: (line) => lines.push(line),
++  });
++  assert.equal(calls.length, 2, 'the first request was retried once');
++  assert.equal(calls[0].startLedger, 0);
++  assert.equal(calls[1].startLedger, 6094733, 'clamped to the oldest retained ledger');
++  assert.equal(records.length, 1);
++  assert.equal(pages, 1);
++  assert.match(lines.join('\n'), /retained range/);
++});
++
++test('a start ledger error on a later page is not swallowed', async () => {
++  let n = 0;
++  const server = {
++    getLatestLedger: async () => ({ sequence: 1000 }),
++    getEvents: async () => {
++      n += 1;
++      if (n === 1) return { events: [plainEvent({ id: '1' })], cursor: 'c1' };
++      throw new Error('startLedger must be within the ledger range: 1 - 1000');
++    },
++  };
++  await assert.rejects(
++    () => scanNetwork({ contracts: [{ contractId: MERCHANT_A }], server, startLedger: 900, pageSize: 1 }),
++    /ledger range/,
++  );
++});
+-- 
+2.47.3
+
