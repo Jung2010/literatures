@@ -1,1 +1,89 @@
-{"money": {"confirmed": 0, "low": 895, "mid": 2600, "high": 6700, "prob": 0.945}, "slots": {}}
+{
+ "at": "12-12 21:08 KST",
+ "slots": {
+  "🛡️ A13": {
+   "kst": "12-12 21:00 KST",
+   "note": "노션 압축 완료·Zoa 7위→방어 승·패널 구축·21:46 감독"
+  },
+  "⚡ B38": {
+   "kst": "12-12 20:56 KST",
+   "note": "Taskmarket 지갑 등록(agentId 2258)·TAP OTP 대기"
+  },
+  "🧪 E24": {
+   "kst": "12-12 20:56 KST",
+   "note": "Sherlock KYC 게이트 확인 → 즉시지급 AIBTC·Thin Lark"
+  },
+  "🔥 F29": {
+   "kst": "12-12 20:46 KST",
+   "note": "무크레딧 감시 3종 이전·Solana Mobile Grant 제출"
+  }
+ },
+ "queue": [
+  {
+   "id": "q1",
+   "ts": "12-12 20:2x",
+   "to": "E24",
+   "title": "21:46 mxctg7dh · 22:18 mxjzxbv6 발사/검증",
+   "status": "open"
+  },
+  {
+   "id": "q2",
+   "ts": "12-12 20:5x",
+   "to": "B38",
+   "title": "숏폼 즉시 공개 업로드(일일 한도) + 롱폼 주1편",
+   "status": "open"
+  },
+  {
+   "id": "q3",
+   "ts": "12-12 20:5x",
+   "to": "F29",
+   "title": "테스트넷 $0 에어드랍·x402 수익화 각 1건",
+   "status": "open"
+  }
+ ],
+ "dedupe": [
+  {
+   "ts": "12-12 19:0x",
+   "owner": "B37",
+   "key": "SIMSUE Short EP.66 1099-DA"
+  },
+  {
+   "ts": "12-12 20:0x",
+   "owner": "B38",
+   "key": "SIMSUE Short EP.71 유산·증여 공제"
+  }
+ ],
+ "money": {
+  "confirmed": 0,
+  "low": 895,
+  "mid": 2600,
+  "high": 6700,
+  "prob": 0.945,
+  "note": "확정 $0 · 확률가중 기대값. Zoa 5~7위 밴드 $15 반영."
+ },
+ "watch": {
+  "kst": "12-12 21:07",
+  "furlpay": {
+   "count": 4,
+   "missing": [],
+   "reposted": []
+  },
+  "aibtc": {
+   "active": 21,
+   "new": [
+    "mxjgk5iwd1b2c82bb79c"
+   ]
+  },
+  "gnot": {
+   "ok": true
+  }
+ },
+ "links": {
+  "board": "https://app.notion.com/p/2026-12-12-433d0d7dff4a81d9a001e444a33f917b",
+  "hub": "https://app.notion.com/p/A11-B28-E22-F26-Cue-Poo-Navi-432d0d7dff4a816fb56df8b22ab5b282",
+  "rule": "https://app.notion.com/p/432d0d7dff4a81579f47c844014c3021",
+  "drive": "https://drive.google.com/drive/folders/1luo1TzIXKrUCduFjB_xaw1qtF8HbAvfM",
+  "repo": "https://github.com/Jung2010/literatures/tree/simsue-watch",
+  "status": "https://cdn.jsdelivr.net/gh/Jung2010/literatures@simsue-watch/status.json"
+ }
+}
