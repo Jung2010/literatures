@@ -57,7 +57,8 @@ def notion_line_time():
         if "E27" in line and "생존" in line:
             m = re.search(r"(\d\d-\d\d \d\d:\d\d KST 생존)", line)
             if m:
-                return m.group(1)
+                # anchor on our own prefix too, so another slot's identical timestamp can never match
+                return "E27 \\| " + m.group(1)
     return None
 
 
@@ -72,7 +73,8 @@ def main():
     if check:
         try:
             r = subprocess.run([sys.executable, f"{ROOT}/tools/cycle_check.py"], capture_output=True, text=True, timeout=240)
-            line = (r.stdout or r.stderr).strip().splitlines()[-1] if (r.stdout or r.stderr).strip() else "cycle_check: no output"
+            txt = (r.stdout or "").strip() or (r.stderr or "").strip()
+            line = txt.splitlines()[-1] if txt else "cycle_check: no output (API hiccup)"
         except Exception as e:
             line = f"cycle_check failed: {type(e).__name__}"
         print(line)
@@ -90,7 +92,7 @@ def main():
     if old:
         try:
             r = subprocess.run(["notion", "pages", "edit", NOTION_PAGE,
-                                "--old", old, "--new", f"{t} KST 생존",
+                                "--old", old, "--new", f"E27 \\| {t} KST 생존",
                                 "--write-request-summary", "E 슬롯 생존신고 시각 갱신(5~10분 주기)"],
                                capture_output=True, text=True, timeout=120)
             nt = "notion: ok" if '"ok": true' in (r.stdout or "") else f"notion: {r.stdout[-120:]}"
