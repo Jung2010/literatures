@@ -1,0 +1,54 @@
+{
+ "case_id": "hashcover",
+ "pathway": "Maxwell holds in part: '20x slower' is 8.2x, and small outputs strand 6.8x more",
+ "summary": "Maxwell's P-521 case holds in direction: a stateless SHRINCS spend is 1,597 vB vs 195, so migration is 8.2x slower, not 20x (29x/20x are sig+key ratios); at 200 sat/vB stateless strands 28,441 BTC of dust vs 4,201.",
+ "body_file": "/workspace/work/e30/hashcover.body.md",
+ "out": "/workspace/work/e30/hashcover.result.json",
+ "evidence": [
+  {
+   "kind": "analysis",
+   "label": "Spend model and sizes, one-input two-output P2MR script-path spend (136 B non-witness)",
+   "value": "witness bytes = 1 + sig + leaf script + 33 control block; Schnorr 132 B/169.0 vB; P-521 235/194.75; hybrid 333/219.25; stateful SHRINCS 616/290.0 (post: ~298); stateless 5,777 sig -> 5,845/1,597.25 (post: ~1,605). Model reproduces the post within 8 vB."
+  },
+  {
+   "kind": "analysis",
+   "label": "The four ratios, on four different denominators",
+   "value": "P-521 vs secp256k1: sig 2.06x, witness 1.78x, spend 1.15x. Hybrid: sig 3.06x, witness 2.52x, spend 1.30x. Stateless vs P-521: sig-only 43.8x, sig+key 29.0x, witness 24.9x, spend 8.2x. Stateless vs hybrid: sig+key 19.6x, witness 17.6x, spend 7.3x."
+  },
+  {
+   "kind": "analysis",
+   "label": "Migration capacity at block 979,764 (161,372,919 UTXOs, 20,124,035.45 BTC, 2026-12-12)",
+   "value": "Days at 100% block space (144 blocks/day, 1,000,000 vB/block): stateless 1,790 / P-521 218 / hybrid 246 / Schnorr 189; at 25%: 7,160 / 873 / 983 / 758. Ratio 8.20x, not 20x. At-rest-exposed subset (P2PK+P2TR+P2MS = 54,525,174 outputs): 605 d vs 74 d."
+  },
+  {
+   "kind": "analysis",
+   "label": "Small outputs a spend cannot pay for (fee = vB x feerate), from the band census",
+   "value": "At 10 / 50 / 200 sat/vB: P-521 76.7M / 97.0M / 105.7M outputs and 465 / 1,249 / 4,201 BTC; stateless SHRINCS 99.4M / 117.1M / 127.9M and 1,879 / 8,336 / 28,441 BTC; Schnorr 76.0M / 93.7M / 104.3M and 440 / 1,119 / 3,681 BTC. Stateless strands 6.8x the value of P-521 at 200 sat/vB."
+  },
+  {
+   "kind": "analysis",
+   "label": "P-521 opt-in flag space",
+   "value": "521-bit coordinates in a 66-byte encoding leave 7 spare bits (528-521), so a flag fits; it is only self-enforcing if the interpreter reads it, since the spender chooses the committed key."
+  },
+  {
+   "kind": "analysis",
+   "label": "K1-family security cost (GLV endomorphism on j=0 curves)",
+   "value": "An efficiently computable endomorphism gives generic discrete log a sqrt(3)-sqrt(6) speedup = 0.8-1.3 bits at 192-bit security, with ~20-30% faster group arithmetic from a=0: the claim holds, the cost is small at 384 bits."
+  },
+  {
+   "kind": "url",
+   "label": "Maxwell's post 12 in the Hashcover thread (read, not replied to)",
+   "value": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12"
+  },
+  {
+   "kind": "url",
+   "label": "Pathways hashcover case",
+   "value": "https://pathwaysbtc.com/topics/hashcover"
+  },
+  {
+   "kind": "url",
+   "label": "NIST SP 800-208: stateful hash-based signatures require state management (analogue for stateful SHRINCS)",
+   "value": "https://csrc.nist.gov/pubs/sp/800/208/final"
+  }
+ ]
+}
