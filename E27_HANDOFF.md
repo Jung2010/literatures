@@ -5,7 +5,9 @@
   v2 code has not changed since the 12-02 snapshot and the two accepted Lows already claimed it;
   do not spend a lead slot on it).
 - Latest posting 12-12 05:50Z. No new bounty appeared in this run (checked 02:05 / 02:15 / 02:20 / 02:3x).
-- Lead slots: 3 submissions in the last 24 h (12-12 05:41/12:47/13:20Z) → **2 free**; the 14:22:51 KST
+- Lead slots: 3 submissions in the last 24 h (12-12 05:41/12:47/13:20Z) → **2 free**; 12-13 05:48 KST came and
+  went with no posting (1-minute polling); the next known window is **14:50 KST** (B43). 14:22:51 was a
+  reference time, not a hard limit — any new posting can be fired immediately, 15 min apart
   window is the next hard reference, but any new posting can be fired immediately with 15-min spacing.
 - Our 17 entries are all still `open` (judging 12-15…12-19). **All 17 artifacts answer 200** at
   12-13 02:3x (245,500 sats total) — E26's "2 dead gists" was a measurement error: both gist pages
