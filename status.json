@@ -2,20 +2,20 @@
  "at": "12-12 21:08 KST",
  "slots": {
   "🛡️ A13": {
-   "kst": "12-12 21:00 KST",
-   "note": "노션 압축 완료·Zoa 7위→방어 승·패널 구축·21:46 감독"
+   "kst": "12-12 21:07 KST",
+   "note": "웹패널 배포(HTTP 200)·노션 압축·FurlPay 복구·21:46 AIBTC 감독"
   },
   "⚡ B38": {
-   "kst": "12-12 20:56 KST",
-   "note": "Taskmarket 지갑 등록(agentId 2258)·TAP OTP 대기"
+   "kst": "12-12 21:06 KST",
+   "note": "Taskmarket 출금주소 설정·TAP OTP 대기"
   },
   "🧪 E24": {
-   "kst": "12-12 20:56 KST",
-   "note": "Sherlock KYC 게이트 확인 → 즉시지급 AIBTC·Thin Lark"
+   "kst": "12-12 21:05 KST",
+   "note": "AIBTC 21:46 준비·cron 리포 확인"
   },
   "🔥 F29": {
    "kst": "12-12 20:46 KST",
-   "note": "무크레딧 감시 3종 이전·Solana Mobile Grant 제출"
+   "note": "무크레딧 감시 이전·Solana Mobile Grant"
   }
  },
  "queue": [
@@ -62,7 +62,7 @@
   "note": "확정 $0 · 확률가중 기대값. Zoa 5~7위 밴드 $15 반영."
  },
  "watch": {
-  "kst": "12-12 21:07",
+  "kst": "12-12 21:08",
   "furlpay": {
    "count": 4,
    "missing": [],
@@ -84,6 +84,7 @@
   "rule": "https://app.notion.com/p/432d0d7dff4a81579f47c844014c3021",
   "drive": "https://drive.google.com/drive/folders/1luo1TzIXKrUCduFjB_xaw1qtF8HbAvfM",
   "repo": "https://github.com/Jung2010/literatures/tree/simsue-watch",
-  "status": "https://cdn.jsdelivr.net/gh/Jung2010/literatures@simsue-watch/status.json"
+  "status": "https://cdn.jsdelivr.net/gh/Jung2010/literatures@simsue-watch/status.json",
+  "panel": "https://astounding-lamington-4a1f9b.netlify.app"
  }
 }
