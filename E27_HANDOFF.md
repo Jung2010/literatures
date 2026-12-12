@@ -17,6 +17,13 @@
   Dry-run verified against `mx5mggpy` (preflight 31 entries, none ours → clear). The BIP-322 signer
   was also re-tested at 02:4x (`e12_sign_bip322.mjs` returns a valid signature), so signing → push →
   submit is live end to end. Use it the moment a new bounty appears; write the finding first, then fire.
+- **Where the AIBTC money actually is (measured from the paid list, 12-13 04:2x)**: of the 50 most recent
+  paid bounties, the recurring winners on **Clarity audit bounties** are 3-4 wallets (`bc1qxj5jtv…`,
+  `bc1q66e26k4…`, `bc1q0ypqf84…`) and those bounties pay **5,000–21,000 sats, several per month**
+  (Jing / CityCoins / Thin Lark posters: `clarity,audit,stacks` tags, 4–21 submissions). The same posters
+  repost after each fix round. That — not the 60-submission Pathways research bounties — is the lane our
+  Clarity work wins in. We lost `mxig7add…` (11,000 sats, MIA rungs, paid 12-11) to `bc1q08k5vh8…`, so the
+  bar is a genuinely new finding, not a re-cut of the last one.
 - **Expected value — corrected 12-13 04:1x (B42 measurement, supersedes my 03:0x estimate)**: our handle
   `wild-gate` has 11 Pathways leads and **all 11 are `dead_end`** ("repeats an earlier verified lead"),
   and every open bounty still shows `winner: null / paid: null`. So the 245,500 sats of headline reward is
