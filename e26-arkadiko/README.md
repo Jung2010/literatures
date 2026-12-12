@@ -42,3 +42,9 @@ DAO 실측: oracle=`arkadiko-oracle-v2-3`, 나머지는 위 버전과 일치.
 ## 산출물
 - 소스: `work/e26/ark/*.clar` (Hiro `/v2/contracts/source` 배포본)
 - 읽기 전용 호출 헬퍼: `work/aibtc/ro_e26.mjs`
+
+## 추가 확인 (12-13 02:0x KST)
+- 범위 13번째 자산은 **Arakdiko App**(app.arkadiko.finance, 2024-05-27 추가)이다. Next.js/webpack 번들(common 1.4MB·main 525KB)을 정적 확인: `dangerouslySetInnerHTML` 7건은 모두 styled-components/Preact 내부, `postMessage` 1건은 @stacks/connect 팝업 응답 수신(`targetOrigin:"*"`, origin 미검증) — 표준 패턴이며 단독으로 자금 탈취 불가. 사용자 입력이 HTML 싱크로 흐르는 경로 없음 → 앱 레인 보류.
+- 배포 파라미터: `redemption-fee-min/max = 3000/9000 bps`(30~90%), `liquidation-ratio` wstx/stSTX 14000·xBTC 13000, `stability-fee` 400bps, `min-debt` 500 USDA, `max-debt` wstx 1M·stSTX 5M·xBTC 1M.
+- 온체인 잔액: vaults-pool-active = wSTX 245,300 · stSTX 19,215 · xBTC 0.104 / vaults-pool-liq USDA 0.0016 / fees pool USDA 1,289. **스테이킹 풀이 사실상 비어 있어 청산 실행 자체가 불가**(burn-usda 잔액 부족) — 프로토콜은 사실상 청산 불능 상태로 운용 중. 이는 코드 결함이 아니라 운용 상태.
+- 최신 버전은 스스로 버그를 고쳐온 이력(v1-1→v1-2 max-debt 경계·min-debt에 fee 포함, v1-2→v1-3 비율검사 fee 이중계상 수정, manager v1-2 redemption last-block 클램프).
