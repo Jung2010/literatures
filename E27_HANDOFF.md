@@ -17,6 +17,11 @@
   Dry-run verified against `mx5mggpy` (preflight 31 entries, none ours → clear). The BIP-322 signer
   was also re-tested at 02:4x (`e12_sign_bip322.mjs` returns a valid signature), so signing → push →
   submit is live end to end. Use it the moment a new bounty appears; write the finding first, then fire.
+- **Expected value, measured 12-13 03:0x**: the 17 entries carry 245,500 sats of headline reward but every
+  one of them is a "first valid submission wins" race against 21–61 competitors, so the uniform-quality
+  1/n expectation is only **≈4,959 sats (≈$4.5)**. New postings (0–3 submissions) are worth ~1/3 of their
+  face value — i.e. one new 10k bounty is worth more than all 17 pending entries together. Save the 5
+  daily lead slots for genuinely new postings and never re-fire a bounty we already entered.
 
 ## 2. Immunefi — Clarity lane
 - **Arkadiko: closed, keep only a light watch.** Second pass found no material defect. Live state:
