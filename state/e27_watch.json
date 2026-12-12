@@ -1,0 +1,15 @@
+{
+ "seen_unentered": [
+  "mx5mggpy8d684633930c"
+ ],
+ "hermetica": {
+  "total_assets": 4895167512,
+  "net_assets": 4895132339,
+  "share_price": 102236880,
+  "supply": null,
+  "claim_id": 135,
+  "reserve_sbtc": 0,
+  "reserve_susdh": 48418277905533,
+  "vault_sbtc": 203515273
+ }
+}
