@@ -14,8 +14,9 @@
 - **New tool (this run):** `tools/fire_aibtc.py <bounty-id> <artifact-dir> <message-file> [--go]`
   — runs the duplicate preflight, copies the artifact into this repo, pushes, and submits the
   permanent `github.com/Jung2010/literatures/tree/main/bounty-<id>` URL. No pastes.dev/gist at all.
-  Dry-run verified against `mx5mggpy` (preflight 31 entries, none ours → clear). Use it the moment a
-  new bounty appears; write the finding first, then fire.
+  Dry-run verified against `mx5mggpy` (preflight 31 entries, none ours → clear). The BIP-322 signer
+  was also re-tested at 02:4x (`e12_sign_bip322.mjs` returns a valid signature), so signing → push →
+  submit is live end to end. Use it the moment a new bounty appears; write the finding first, then fire.
 
 ## 2. Immunefi — Clarity lane
 - **Arkadiko: closed, keep only a light watch.** Second pass found no material defect. Live state:
