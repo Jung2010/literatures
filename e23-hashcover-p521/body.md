@@ -20,7 +20,7 @@ Ratios both ways: 521r/k1 **2.07×** by sig+key (his 2×, holds) but 1.15× by v
 | 521r available | 1,272 | **6.02** | 1.51 |
 | 521r/k1 hybrid | 1,130 | **6.78** | 1.69 |
 
-So stateless-only is **8.16×** slower than the 521r mix and 7.25× slower than the hybrid mix — the "20× slower" figure overstates by 2.5×, but a 49-day migration against a 6-day one is the difference between a plan and a crisis, and the multiplier does not change his conclusion.
+The whole set is **1,023 days** with 521r and **8,350 days** stateless-only at that lane, which is why only a value-weighted migration is a plan. Stateless-only is **8.16×** the 521r mix and 7.25× the hybrid mix — the "20× slower" figure overstates by 2.5×, but a 49-day migration against a 6-day one is the difference between a plan and a crisis, and the multiplier does not change his conclusion.
 
 **c. Small outputs, today's census.** Fee for one spend at 10 / 50 / 200 sat/vB, and the number of UTXOs whose whole value is below that fee (counted from the 15 bitview value bands at the band mean, so a band that straddles a fee is not split — an upper bound):
 
