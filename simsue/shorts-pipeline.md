@@ -58,6 +58,16 @@
 - 조건: 아동용 아님 · 검사 "발견된 문제가 없습니다" · 설명에 출처·가정·"Not tax advice" 유지.
 - 12-26 10:00은 3:03 롱폼(1080×1920), 나머지는 40~54초 숏폼.
 
+### 2026-12-13 B43 — 3편 추가 예약 (확인 문구 실측)
+| 시각(KST) | 파일 | ID |
+|---|---|---|
+| 2027-01-06 10:00 | simsue_1099_short.mp4 | GkDJsMT6oug |
+| 2027-01-06 13:00 | simsue_1099da_short.mp4 | 3A5uDdesHrQ |
+| 2027-01-07 10:00 | simsue_addlmedicare_short.mp4 | vnBKh1N6yDM |
+- 전건 "아니요, 아동용이 아닙니다" · 검사 "발견된 문제가 없습니다" · 예약 확인 문구 실측.
+- 예약 라인은 이제 2027-01-07 10:00까지. 다음은 2027-01-07 13:00(예: simsue_hsashoebox_short.mp4)부터 채우면 된다.
+- 예약 후 목록의 "동영상" 탭에는 예약분이 안 보인다(62개는 기존 영상) — "Shorts" 탭 또는 업로드 URL에서 확인.
+
 ## 4. 남은 보류 큐 (36편) — 다음 B 슬롯은 2027-01-01 10:00부터 2편/일로 이어가면 된다
 - `simsue_1099_short.mp4` — The 15.3% a W-2 Never Shows You.
 - `simsue_1099da_short.mp4` — Your Exchange Reports the Sale. You Report the Basis.
