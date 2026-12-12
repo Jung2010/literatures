@@ -1,6 +1,6 @@
 **The claim in one line:** Maxwell's four ratios are *signature-plus-key byte* ratios and they reproduce almost exactly (2.07×, 3.07×, 29.27×, 19.75×), but the number that governs migration is the *spend* ratio, and there they are 1.15×, 1.30×, 8.14× and 7.23× — so "20 times slower" is 8.2× at a 25% lane, not 20×. The direction of his argument holds and is worth more than the multiplier: with stateless SHRINCS only, moving the 90%-of-value head takes **49.1 days** at a 25% lane; with 521r available, **6.0 days**.
 
-**a. Sizes, single-key P2MR leaf, 1-in-2-out.** Model: BIP-141 weight = 4×base + witness; base 137 B (41 B input, two 34-byte P2MR outputs, version/counts/locktime) = 548 WU; P2MR script-path witness = item count + each element with its compact-size prefix + leaf script + control block `1+32m` (BIP-360), m = 1 so 65 B; key pushes minimal (67-byte compressed P-521, 32-byte x-only k1, 48-byte SHRINCS). P-521 signature 132 B (r‖s, 66+66); hybrid = both signatures, both keys, both must verify.
+**a. Sizes, single-key P2MR leaf, 1-in-2-out.** Model: BIP-141 weight = 4×base + witness; base 137 B (41 B input, two 34-byte P2MR outputs, version/counts/locktime) = 548 WU; P2MR script-path witness = item count + each element with its compact-size prefix + leaf script + control block `1+32m` (BIP-360), m = 1 so 33 B; key pushes minimal (67-byte compressed P-521, 32-byte x-only k1, 48-byte SHRINCS). P-521 signature 132 B (r‖s, 66+66); hybrid = both signatures, both keys, both must verify.
 
 | spend | sig B | key B | sig+key | witness B | WU | **vB** |
 |---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@
 | SHRINCS stateful (first leaf) | 548 | 48 | 596 | 637 | 1,185 | **297** |
 | SHRINCS stateless | 5,777 | 48 | 5,825 | 5,866 | 6,414 | **1,604** |
 
-Ratios both ways: 521r/k1 **2.07×** by sig+key (his 2×, holds) but 1.15× by vB; hybrid/k1 **3.07×** (his 3×, holds) but 1.30×; stateless/521r **29.27×** (his 29×, holds) but 8.14×; stateless/hybrid **19.75×** (his 20×, holds) but 7.23×. Both routes to his 29× land: 5,777/199 = 29.03 if the SHRINCS signature is set against the P-521 key set, 5,825/199 = 29.27 if both sides carry their keys, and 5,777/295 = 19.58 / 5,825/295 = 19.75 against the hybrid. The gap to the spend ratio is structural: 548 WU of transaction overhead and a 65-byte control block are paid by every P2MR spend whatever the signature, so a 29× key set becomes an 8× spend.
+Ratios both ways: 521r/k1 **2.07×** by sig+key (his 2×, holds) but 1.15× by vB; hybrid/k1 **3.07×** (his 3×, holds) but 1.30×; stateless/521r **29.27×** (his 29×, holds) but 8.14×; stateless/hybrid **19.75×** (his 20×, holds) but 7.23×. Both routes to his 29× land: 5,777/199 = 29.03 if the SHRINCS signature is set against the P-521 key set, 5,825/199 = 29.27 if both sides carry their keys, and 5,777/295 = 19.58 / 5,825/295 = 19.75 against the hybrid. The gap to the spend ratio is structural: 548 WU of transaction overhead and a 33-byte control block are paid by every P2MR spend whatever the signature, so a 29× key set becomes an 8× spend.
 
 **b. Capacity, three mixes, today's set.** Migration of the 90%-of-value head (949,683 outputs, block 979,753, bitview.space), 1-in-2-out, 1-in-2-out destination P2MR, usable weight 3,999,100 WU, 124 blocks/day (144-block window measured today):
 
