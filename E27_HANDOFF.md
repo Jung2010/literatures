@@ -75,3 +75,23 @@
   itself lives under work/ but everything committed lands here).
 - Survival line = only the 🧪 E row on the Notion page, refreshed with a measured `TZ=Asia/Seoul date`.
 - Shared board: 1–3 lines per cycle, no tables.
+
+## 2d. findsatoshi verifier — what the first probe pass covered (12-13 03:5x)
+Tool: `tools/fs_probe.py "message"` signs with the AIBTC key in BIP-137 form (bitcoinjs-message)
+and POSTs `/api/genesis/verify`, so `names_findsatoshi` is evaluated. Baseline "findsatoshi.work"
+→ true; our key is not in the keyring (`keyring_match: null`) as intended.
+
+Vectors tested and the verifier's answer (all with a valid signature):
+- true (correct): bare host, FINDSATOSHI.WORK, www./a.b. prefixes, trailing/leading newline,
+  `(host)`/`"host"` in prose, `https://%66indsatoshi.work` (percent-encoded host),
+  IDNA dots U+3002 and U+FF0E, trailing root dot.
+- false (correct): U+200C / U+200D inside the host, TAB inside the host, U+2024 / U+FE52 dots,
+  HTML entity `&#46;`, `%2e` inside a bare name, `host@evil.com`, `evil.com@host`, tab before `@`,
+  `https://findsatoshi。work.evil.com`, path-only mention.
+- Borderline (recorded, not claimed): **U+FEFF inside the host returns true**. UTS46 may ignore
+  U+FEFF, in which case a browser also resolves it to the site — so it is not clearly a false
+  positive. Only pursue it with a URL-parser reference proving the opposite.
+
+No distinct new class was found in this pass; the obvious surface is already fixed. The Case pays
+500 sats per confirmed Clue with `pledged: false`, so the effort/return is poor unless a new Case
+opens with few leads.
