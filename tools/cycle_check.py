@@ -17,8 +17,8 @@ import time
 import urllib.request
 
 W = "/workspace"
-STATE = f"{W}/work/e26/lit/state/e27_cycle.json"
-SNAP = f"{W}/work/e26/lit/e27-arkadiko/immunefi-noKYC-20261213.json"
+STATE = f"{W}/literatures/state/e27_cycle.json"
+SNAP = f"{W}/literatures/e27-arkadiko/immunefi-noKYC-20261213.json"
 UA = {"accept": "application/json", "user-agent": "Mozilla/5.0"}
 WALLET = "bc1qscjv4vdu0d4fv9z753ghu6mjv2mjtq4f9hfsmg"
 HERM = "SP1S1HSFH0SQQGWKB69EYFNY0B1MHRMGXR3J1FH4D"
