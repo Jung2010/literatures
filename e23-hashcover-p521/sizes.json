@@ -1,0 +1,91 @@
+{
+ "tip": 979753,
+ "count": 161391593,
+ "supply": 20124001.0711,
+ "rows": {
+  "secp256k1 Schnorr": {
+   "name": "secp256k1 Schnorr",
+   "sig_bytes": 64,
+   "key_bytes": 32,
+   "leaf": 34,
+   "witness": 135,
+   "weight": 683,
+   "vbytes": 171,
+   "sigkey": 96
+  },
+  "P-521": {
+   "name": "P-521",
+   "sig_bytes": 132,
+   "key_bytes": 67,
+   "leaf": 69,
+   "witness": 238,
+   "weight": 786,
+   "vbytes": 197,
+   "sigkey": 199
+  },
+  "P-521/secp256k1 hybrid": {
+   "name": "P-521/secp256k1 hybrid",
+   "sig_bytes": 196,
+   "key_bytes": 99,
+   "leaf": 103,
+   "witness": 337,
+   "weight": 885,
+   "vbytes": 222,
+   "sigkey": 295
+  },
+  "SHRINCS stateful": {
+   "name": "SHRINCS stateful",
+   "sig_bytes": 548,
+   "key_bytes": 48,
+   "leaf": 50,
+   "witness": 637,
+   "weight": 1185,
+   "vbytes": 297,
+   "sigkey": 596
+  },
+  "SHRINCS stateless": {
+   "name": "SHRINCS stateless",
+   "sig_bytes": 5777,
+   "key_bytes": 48,
+   "leaf": 50,
+   "witness": 5866,
+   "weight": 6414,
+   "vbytes": 1604,
+   "sigkey": 5825
+  }
+ },
+ "ratios": {
+  "p521_vs_k1_sigkey": 2.0729166666666665,
+  "hybrid_vs_k1_sigkey": 3.0729166666666665,
+  "stateless_vs_p521_sigkey": 29.271356783919597,
+  "stateless_vs_hybrid_sigkey": 19.74576271186441,
+  "p521_vs_k1_vb": 1.152046783625731,
+  "stateless_vs_p521_vb": 8.142131979695431,
+  "stateless_vs_hybrid_vb": 7.225225225225225
+ },
+ "days": {
+  "no 521r (stateless SHRINCS)|25%": 49.13417423759056,
+  "no 521r (stateless SHRINCS)|100%": 12.28354355939764,
+  "521r available|25%": 6.021119574484905,
+  "521r available|100%": 1.5052798936212262,
+  "521r/k1 hybrid|25%": 6.779504864400941,
+  "521r/k1 hybrid|100%": 1.6948762161002353
+ },
+ "below_fee": {
+  "secp256k1 Schnorr|10": 74212333,
+  "P-521|10": 74212333,
+  "P-521/secp256k1 hybrid|10": 74212333,
+  "SHRINCS stateful|10": 74212333,
+  "SHRINCS stateless|10": 97712647,
+  "secp256k1 Schnorr|50": 97712647,
+  "P-521|50": 97712647,
+  "P-521/secp256k1 hybrid|50": 97712647,
+  "SHRINCS stateful|50": 97712647,
+  "SHRINCS stateless|50": 122715165,
+  "secp256k1 Schnorr|200": 97712647,
+  "P-521|200": 122715165,
+  "P-521/secp256k1 hybrid|200": 122715165,
+  "SHRINCS stateful|200": 122715165,
+  "SHRINCS stateless|200": 122715165
+ }
+}
