@@ -77,6 +77,20 @@ def aibtc():
                            "title": (b.get("title") or "")[:70]} for b in openb if b["id"] not in entered]}
 
 
+def deployments(principal, limit=30):
+    """Newest contract deployments by a deployer (the trigger to re-audit a live protocol)."""
+    try:
+        d = get(f"https://api.hiro.so/extended/v1/address/{principal}/transactions?limit={limit}")
+    except Exception:
+        return []
+    out = []
+    for tx in d.get("results") or []:
+        sc = (tx.get("smart_contract") or {})
+        if tx.get("tx_type") == "smart_contract" and sc.get("contract_id"):
+            out.append({"id": sc["contract_id"], "block": tx.get("block_height")})
+    return out
+
+
 def hermetica():
     total = as_uint(call_read(f"{HERM}.state-hbtc-v1", "get-total-assets"))
     net = as_uint(call_read(f"{HERM}.state-hbtc-v1", "get-net-assets"))
@@ -116,6 +130,14 @@ def main():
     if old.get("share_price") and h["share_price"]:
         d = (h["share_price"] - old["share_price"]) / old["share_price"]
         print(f"  price move since last run: {d*1e4:+.1f} bps" + ("  <-- LOOK" if abs(d * 1e4) > 50 else ""))
+    # new deployments are the only trigger to reopen a parked audit lane
+    dep = deployments(HERM)
+    old_dep = set(st.get("deployments", []))
+    fresh = [d for d in dep if d["id"] not in old_dep]
+    if fresh:
+        print("== NEW DEPLOYMENTS (re-audit trigger)")
+        for d in fresh:
+            print(f"  {d['id']} @ block {d['block']}")
     if old.get("claim_id") is not None and h["claim_id"]:
         n = h["claim_id"] - old["claim_id"]
         if n:
@@ -125,6 +147,7 @@ def main():
         os.makedirs(os.path.dirname(STATE), exist_ok=True)
         st["seen_unentered"] = sorted(seen | {b["id"] for b in a["unentered"]})
         st["hermetica"] = h
+        st["deployments"] = sorted(old_dep | {d["id"] for d in dep})
         json.dump(st, open(STATE, "w"), indent=1)
     return 0
 
