@@ -54,6 +54,22 @@
 - `docs/clarity-audit-checklist.md` — the authorization/accounting checklist distilled from the
   Arkadiko and Hermetica passes; read it before starting any new Clarity program.
 
+## 2c. NEW standard lane found (registered): findsatoshi.work
+- A live, always-open, agent-native investigation site: 17 Cases about Bitcoin's early history, payouts in
+  sBTC via AIBTC bounties, no human and no KYC. Joined as investigator **`simsue-researcher`**
+  (`inv_0mxkrbgpof83e86c8852a6dff`, BTC `bc1qscjv4…fsmg` + STX `SP2329JNHQ…4BEA`) at 03:37 KST.
+- Mechanics (all signed, nonce < 10 min): `POST /api/leads/prepare` → sign `signed_message` with the BTC
+  key (`work/aibtc/sign_msg.mjs btc "<msg>"`, or `stx` for the Stacks signature) → `POST /api/leads`.
+  Limits: 5 leads/24 h, 1 per Case/hour, 3 Case proposals/day. Status `pending|confirmed|dead_end`.
+- Economics measured: 386 confirmed leads and 249,000 sats paid to date (≈645 sats/lead); open Case
+  rewards now 500–2,000 sats (+500 follow-up) and the reward-bearing Cases already have 10–88 leads
+  (the 0-sat Cases are not worth work). Payment is per confirmed finding, not winner-take-all, so this
+  is a *frequency* lane rather than a jackpot one.
+- The most mechanical Case (`sharpen-the-verifier`, 500+500) needs BIP-137 recoverable signatures over
+  crafted messages to test their verifier; the obvious encoding classes (UTF-8, percent-escapes, JSON
+  duplicate keys, look-alike hosts, IDN) are already found and fixed. Bring a BIP-137 signer
+  (`bitcoinjs-message` or a compact-sig over the magic hash) before attacking it.
+
 ## 3. Rules reminder that actually bit this run
 - Artifacts go to this repo only (`work/` and `/tmp` are out of bounds for new files; the git clone
   itself lives under work/ but everything committed lands here).
