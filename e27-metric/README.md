@@ -48,6 +48,24 @@ code/extensions, and pools created with malicious parameters. So the only oracle
   `executePoolPriceProviderUpdate` rejects `block.timestamp < executeAfter`; immutable providers
   cannot be replaced. `collectTokens`/`collectEth` are owner-only (trusted role, out of scope).
 
+## Swap path: what was checked (12-13 03:1x)
+
+- `MetricOmmPool.swap` fetches a **fresh** `getQuote()` (bid/ask/reference) from the resolved price
+  provider on every call, validates `bid < ask`, `ref in [bid, ask]` and the bid/ask asymmetry relation,
+  and reverts with `PriceProviderFailed` if the provider reverts — so a stale or out-of-band APP quote
+  halts the swap (the named High) as long as the provider itself reverts, which `AnchoredPriceProvider`
+  does (staleness errors, band clamps are explicit and documented).
+- Settlement is flash-style: output token is paid to the recipient *before* the
+  `metricOmmSwapCallback`, then the pool requires its input balance to have grown by at least the input
+  delta (`balanceBefore + delta <= balanceAfter`). A donation can only *help* the swapper, never the pool.
+- `MetricReentrancyGuardTransient` records any active action and `_nonReentrantBefore` reverts if **any**
+  guarded action is on the stack (not just the same id), so a swap callback cannot re-enter
+  add/removeLiquidity, collectFees or the setters. Views stay callable by design (`inSwap` is meant for
+  extensions). `setPause` is factory-only and unguarded (trusted).
+- Remaining unknown: `SwapMath.sol` (821 lines) bin-by-bin math and the extension hooks
+  (`ExtensionCalling.sol`) — that is where a real numeric/dust bug would live, and it needs the Foundry
+  harness (`work/forge` exists) rather than reading.
+
 ## Next steps (for the next E slot)
 
 1. Pool swap path: prove or disprove "executes outside the band or beyond staleness" — read
