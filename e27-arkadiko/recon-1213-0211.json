@@ -1,0 +1,63 @@
+collateral tokens: 4
+[
+ {
+  "token": "STX",
+  "tokenId": "SP2C2YFP12AJZB4MABJBAJ55XECVS7E4PMMZ89YZR.wstx-token",
+  "vaults": 44,
+  "firstOwner": "SP309MM3CDDHR37DCQ1R704JKR4CQYEQ1EATPH8T5",
+  "collateral": 13980000,
+  "debt": 1080874,
+  "ratioPct": null,
+  "redemptionFeeBps": 100,
+  "liqRatio": 14000,
+  "feeMin": 100,
+  "feeMax": 300,
+  "blockInterval": 144,
+  "blockRate": 500000000
+ },
+ {
+  "token": "stSTX",
+  "tokenId": "SP4SZE494VC2YC5JYG7AYFQ44F5Q4PYV7DVMDPBG.ststx-token",
+  "vaults": 64,
+  "firstOwner": "SP2C2YFP12AJZB4MABJBAJ55XECVS7E4PMMZ89YZR",
+  "collateral": 1884159705816,
+  "debt": 272461468771,
+  "ratioPct": null,
+  "redemptionFeeBps": 100,
+  "liqRatio": 14000,
+  "feeMin": 100,
+  "feeMax": 300,
+  "blockInterval": 144,
+  "blockRate": 500000000
+ },
+ {
+  "token": "xBTC",
+  "tokenId": "SP3DX3H4FEYZJZ586MFBS25ZW3HZDMEW92260R2PR.Wrapped-Bitcoin",
+  "vaults": 1,
+  "firstOwner": "SPPMGZTRGMBVCFW3RMEVQJEF26MW9G6EKT51EMD8",
+  "collateral": 569272,
+  "debt": 53153006,
+  "ratioPct": null,
+  "redemptionFeeBps": 100,
+  "liqRatio": 14000,
+  "feeMin": 100,
+  "feeMax": 300,
+  "blockInterval": 144,
+  "blockRate": 500000000
+ },
+ {
+  "token": "sBTC",
+  "tokenId": "SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token",
+  "vaults": 2,
+  "firstOwner": "SP2YADQRAJ4468KEX4CYD4MQPF0S6QYFT5BRA22J0",
+  "collateral": 70998968,
+  "debt": 20000976184,
+  "ratioPct": null,
+  "redemptionFeeBps": 3000,
+  "liqRatio": 14000,
+  "feeMin": 3000,
+  "feeMax": 6000,
+  "blockInterval": 144,
+  "blockRate": 500000000
+ }
+]
