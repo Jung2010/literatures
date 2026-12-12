@@ -10,7 +10,7 @@
 | SHRINCS stateful (first leaf) | 548 | 48 | 596 | 637 | 1,185 | **297** |
 | SHRINCS stateless | 5,777 | 48 | 5,825 | 5,866 | 6,414 | **1,604** |
 
-Ratios both ways: 521r/k1 **2.07×** by sig+key (his 2×, holds) but 1.15× by vB; hybrid/k1 **3.07×** (his 3×, holds) but 1.30×; stateless/521r **29.27×** (his 29×, holds) but 8.14×; stateless/hybrid **19.75×** (his 20×, holds) but 7.23×. The gap is structural: 548 WU of transaction overhead and a 65-byte control block are paid by every P2MR spend whatever the signature, so a 29× signature becomes an 8× spend.
+Ratios both ways: 521r/k1 **2.07×** by sig+key (his 2×, holds) but 1.15× by vB; hybrid/k1 **3.07×** (his 3×, holds) but 1.30×; stateless/521r **29.27×** (his 29×, holds) but 8.14×; stateless/hybrid **19.75×** (his 20×, holds) but 7.23×. Both routes to his 29× land: 5,777/199 = 29.03 if the SHRINCS signature is set against the P-521 key set, 5,825/199 = 29.27 if both sides carry their keys, and 5,777/295 = 19.58 / 5,825/295 = 19.75 against the hybrid. The gap to the spend ratio is structural: 548 WU of transaction overhead and a 65-byte control block are paid by every P2MR spend whatever the signature, so a 29× key set becomes an 8× spend.
 
 **b. Capacity, three mixes, today's set.** Migration of the 90%-of-value head (949,683 outputs, block 979,753, bitview.space), 1-in-2-out, 1-in-2-out destination P2MR, usable weight 3,999,100 WU, 124 blocks/day (144-block window measured today):
 
