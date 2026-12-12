@@ -50,8 +50,11 @@ def aibtc(st):
     seen = set(st.get("aibtc_open", []))
     for b in openb:
         if b["id"] not in seen:
-            out.append(f"NEW BOUNTY {b['id']} {b.get('rewardSats')} sats · {b.get('submissionCount')} subs · "
-                       f"{(b.get('title') or '')[:70]}")
+            tags = b.get("tags") or []
+            tagtxt = (",".join(tags) if isinstance(tags, list) else str(tags))[:40]
+            fs = " [FINDSATOSHI]" if "findsatoshi" in str(tags).lower() else ""
+            out.append(f"NEW BOUNTY{fs} {b['id']} {b.get('rewardSats')} sats · {b.get('submissionCount')} subs · "
+                       f"{tagtxt} · {(b.get('title') or '')[:60]}")
     mine = get(f"https://aibtc.com/api/bounties?submitter={WALLET}&limit=100").get("bounties") or []
     st["aibtc_open"] = [b["id"] for b in openb]
     st["aibtc_status"] = {b["id"]: b.get("status") for b in mine}
