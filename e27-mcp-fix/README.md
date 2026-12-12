@@ -1,6 +1,6 @@
 # aibtc-mcp-server: rune-transfer output sizing fix — ready patch (blocked on push rights)
 
-Status 12-13 04:5x KST: **code done, tests green, PR not opened — the session's GitHub connection
+Status 12-13 06:5x KST (re-checked: upstream main is still `10f3e41`, so the patch's base has not moved): **code done, tests green, PR not opened — the session's GitHub connection
 cannot push.** `aibtcdev/aibtc-mcp-server` grants this account `push: false`, `gh repo fork` returns
 `403 Resource not accessible by integration`, and `simsue-labs/aibtc-mcp-server` (the fork the 12-12
 PRs #881–883 came from) also reports `push: false`. Someone with the simsue-labs token, or the GitHub
