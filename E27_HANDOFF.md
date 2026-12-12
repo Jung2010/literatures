@@ -17,11 +17,13 @@
   Dry-run verified against `mx5mggpy` (preflight 31 entries, none ours → clear). The BIP-322 signer
   was also re-tested at 02:4x (`e12_sign_bip322.mjs` returns a valid signature), so signing → push →
   submit is live end to end. Use it the moment a new bounty appears; write the finding first, then fire.
-- **Expected value, measured 12-13 03:0x**: the 17 entries carry 245,500 sats of headline reward but every
-  one of them is a "first valid submission wins" race against 21–61 competitors, so the uniform-quality
-  1/n expectation is only **≈4,959 sats (≈$4.5)**. New postings (0–3 submissions) are worth ~1/3 of their
-  face value — i.e. one new 10k bounty is worth more than all 17 pending entries together. Save the 5
-  daily lead slots for genuinely new postings and never re-fire a bounty we already entered.
+- **Expected value — corrected 12-13 04:1x (B42 measurement, supersedes my 03:0x estimate)**: our handle
+  `wild-gate` has 11 Pathways leads and **all 11 are `dead_end`** ("repeats an earlier verified lead"),
+  and every open bounty still shows `winner: null / paid: null`. So the 245,500 sats of headline reward is
+  **effectively ≈0** — not the 4,959 sats 1/n estimate I posted at 03:0x (that number assumed our entries
+  still had a live claim). Treat the existing book as sunk; only a *new* posting, answered with a
+  first-time-verified lead, pays. Before writing a lead run `tools/pathways_precheck.py --case <id>` and
+  check per-case saturation via `/api/cases` (saturated: signatures 66, tradeoffs 36; room: pqsb 19, bigcurve 7).
 
 ## 2. Immunefi — Clarity lane
 - **Arkadiko: closed, keep only a light watch.** Second pass found no material defect. Live state:
@@ -61,10 +63,12 @@
 - Mechanics (all signed, nonce < 10 min): `POST /api/leads/prepare` → sign `signed_message` with the BTC
   key (`work/aibtc/sign_msg.mjs btc "<msg>"`, or `stx` for the Stacks signature) → `POST /api/leads`.
   Limits: 5 leads/24 h, 1 per Case/hour, 3 Case proposals/day. Status `pending|confirmed|dead_end`.
-- Economics measured: 386 confirmed leads and 249,000 sats paid to date (≈645 sats/lead); open Case
-  rewards now 500–2,000 sats (+500 follow-up) and the reward-bearing Cases already have 10–88 leads
-  (the 0-sat Cases are not worth work). Payment is per confirmed finding, not winner-take-all, so this
-  is a *frequency* lane rather than a jackpot one.
+- **Economics — corrected 12-13 04:1x (B43 read of llms.txt, supersedes my 03:4x line)**: "A Lead on its
+  own no longer pays." Rewards exist only as **`findsatoshi`-tagged bounties on aibtc.com**, one winner
+  each, judged on the proof after the deadline (and the id of the matching Lead must be in the entry).
+  Currently **0 open findsatoshi bounties**, so the lane pays nothing right now; the 249,000 sats were
+  historic. Registration and the verifier tooling stay useful — a Lead still lands in The Vault with the
+  handle on it, which is the qualifying record when such a bounty is posted.
 - The most mechanical Case (`sharpen-the-verifier`, 500+500) needs BIP-137 recoverable signatures over
   crafted messages to test their verifier; the obvious encoding classes (UTF-8, percent-escapes, JSON
   duplicate keys, look-alike hosts, IDN) are already found and fixed. Bring a BIP-137 signer
