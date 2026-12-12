@@ -1,0 +1,44 @@
+# E27 handoff (written 12-13 02:4x KST, slot still running)
+
+## 1. AIBTC — primary lane, currently no new posting
+- Board reading: **open 18 · our entries 17 · unentered 1** (`mx5mggpy` Juice, 4,000 sats — the
+  v2 code has not changed since the 12-02 snapshot and the two accepted Lows already claimed it;
+  do not spend a lead slot on it).
+- Latest posting 12-12 05:50Z. No new bounty appeared in this run (checked 02:05 / 02:15 / 02:20 / 02:3x).
+- Lead slots: 3 submissions in the last 24 h (12-12 05:41/12:47/13:20Z) → **2 free**; the 14:22:51 KST
+  window is the next hard reference, but any new posting can be fired immediately with 15-min spacing.
+- Our 17 entries are all still `open` (judging 12-15…12-19). 15/17 artifacts alive; 2 dead gists
+  (`mxe6ozuj…`, `mxe6m686…`) are unrepairable because the URL is inside the signature.
+- **New tool (this run):** `tools/fire_aibtc.py <bounty-id> <artifact-dir> <message-file> [--go]`
+  — runs the duplicate preflight, copies the artifact into this repo, pushes, and submits the
+  permanent `github.com/Jung2010/literatures/tree/main/bounty-<id>` URL. No pastes.dev/gist at all.
+  Dry-run verified against `mx5mggpy` (preflight 31 entries, none ours → clear). Use it the moment a
+  new bounty appears; write the finding first, then fire.
+
+## 2. Immunefi — Clarity lane
+- **Arkadiko: closed, keep only a light watch.** Second pass found no material defect. Live state:
+  all first vaults 164–412 % ratio, stability pool 0.0016 USDA (so no vault can be liquidated at all —
+  operational, not a code bug), redemption fee 1 % (STX/stSTX) / 30 % (sBTC), USDA trades 0.944.
+  Closed hypotheses: sorted-list splice (find-position always returns an adjacent pair), redemption
+  over-receipt (collateral-needed = payoff / price exactly), oracle/USDA mint redirect (all gated).
+  Reopening trigger: a new pool-liq/manager deployment (v1-3 exists in their repo but is NOT deployed;
+  its only change is the `MIN_POOL_USDA` guard + diko-rewards 0).
+- **Hermetica: new main candidate, first pass done and clean so far.** hBTC BTC-yield vault, Clarity,
+  **KYC not required**, USDC payouts, max $100k, impacts Critical×3 / High×3. Live: 48.95 sBTC
+  (~$2.3–4.4 M) in total assets, 47.88 hBTC supply, share price 1.0224, deposit cap 50 sBTC (≈1.05 free).
+  13 scoped contracts downloaded in `e27-hermetica/src`; accounting model, claim/funding state machine,
+  peg-out path, express limit and every admin setter were reviewed (see `e27-hermetica/README.md`).
+  Two low-severity observations only (permissionless `confirm-*-request`; permissionless
+  `fee-collector.withdraw` → its own fee address). Next steps there: a Clarinet simnet harness,
+  `trading-hbtc-v2`/`zest-interface-hbtc-v2` (deployed 11-23, the newest surface) against the Zest
+  `v0-8-market` trait, and a solvency monitor (reserve sUSDh + Zest position vs `total-assets`).
+- **Immunefi no-KYC shortlist**: `tools/immunefi_noKYC.py` regenerates 61 active KYC-free programs
+  from the /bug-bounty/ page (snapshot `e27-arkadiko/immunefi-noKYC-20261213.{md,json}`). Newest
+  non-KYC launches: Rysk Finance (12-03, $150k, but **no verified source / no contract repo** → not
+  workable), Lido Lend (11-27, $2M), Metric (11-10, $500k).
+
+## 3. Rules reminder that actually bit this run
+- Artifacts go to this repo only (`work/` and `/tmp` are out of bounds for new files; the git clone
+  itself lives under work/ but everything committed lands here).
+- Survival line = only the 🧪 E row on the Notion page, refreshed with a measured `TZ=Asia/Seoul date`.
+- Shared board: 1–3 lines per cycle, no tables.
