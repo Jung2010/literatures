@@ -105,12 +105,28 @@ for base, naest in (("NAEST-128f two-AES", NAEST["128f_two_aes"]),
     add("B", "NAEST+ML-DSA", f"{base}, ML-DSA-44", [naest, MLDSA["sig"]],
         leaf2(NAEST_PK, MLDSA["pk"]), 2)
 
-# ---- design A: one leaf, all three keys, threshold 2-of-3 (m = 0)
-for base, naest in (("NAEST-128f two-AES", NAEST["128f_two_aes"]),
-                    ("NAEST-128s two-AES", NAEST["128s_two_aes"])):
+# ---- design A: one leaf, all three keys, threshold 2-of-3 (m = 0).
+# A 2-of-3 threshold carries TWO signatures; the third key's slot is an empty element
+# (CHECKSIGADD pattern), which is what "reveals all three keys" means here: the keys are in
+# the script, the witness carries the two signatures that were produced.
+def addA(pair_sigs, params, script_len):
+    r = tx(pair_sigs, script_len, 0)
+    r.update({"design": "A", "pair": "threshold 2-of-3, one leaf", "params": params,
+              "max_element": max(list(pair_sigs) + [script_len]),
+              "fits_6000": max(list(pair_sigs) + [script_len]) <= CAP,
+              "fits_400k": r["weight_wu"] <= STD_WU,
+              "per_block": BLOCK_WU // r["weight_wu"],
+              "x_taproot": round(r["weight_wu"] / 614, 2),
+              "x_payment154": round(r["vbytes"] / 154, 2), "note": "3 items: 2 sigs + 1 empty"})
+    rows.append(r)
+
+for base, naest, tag in (("NAEST-128f two-AES", NAEST["128f_two_aes"], "128f"),
+                         ("NAEST-128s two-AES", NAEST["128s_two_aes"], "128s")):
     for sh in ("stateful", "stateless"):
-        add("A", "all three in one leaf", f"SHRINCS {sh}, {base}, ML-DSA-44",
-            [SHR[sh], naest, MLDSA["sig"]], leaf3(SHR_PK, NAEST_PK, MLDSA["pk"]), 0)
+        addA([sig(SHR[sh]), sig(MLDSA["sig"]), 1],          # 2 of 3: SHRINCS + ML-DSA, NAEST slot empty
+             f"SHRINCS {sh} + ML-DSA-44, NAEST {tag} empty", leaf3(SHR_PK, NAEST_PK, MLDSA["pk"]))
+        addA([sig(SHR[sh]), sig(naest), 1],
+             f"SHRINCS {sh} + {base}, ML-DSA slot empty", leaf3(SHR_PK, NAEST_PK, MLDSA["pk"]))
 
 baseline = {"design": "baseline", "pair": "P2TR key path (BIP-341)", "params": "Schnorr 64 B",
             "witness_bytes": 66, "weight_wu": 548 + 66, "vbytes": math.ceil((548 + 66) / 4),

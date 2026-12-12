@@ -467,92 +467,180 @@
    "note": ""
   },
   {
-   "witness_bytes": 11602,
-   "weight_wu": 12150,
-   "vbytes": 3038,
+   "witness_bytes": 4390,
+   "weight_wu": 4938,
+   "vbytes": 1235,
+   "elements": [
+    549,
+    2421,
+    1
+   ],
+   "leaf_script_bytes": 1406,
+   "control_block_bytes": 1,
+   "design": "A",
+   "pair": "threshold 2-of-3, one leaf",
+   "params": "SHRINCS stateful + ML-DSA-44, NAEST 128f empty",
+   "max_element": 2421,
+   "fits_6000": true,
+   "fits_400k": true,
+   "per_block": 810,
+   "x_taproot": 8.04,
+   "x_payment154": 8.02,
+   "note": "3 items: 2 sigs + 1 empty"
+  },
+  {
+   "witness_bytes": 9180,
+   "weight_wu": 9728,
+   "vbytes": 2432,
    "elements": [
     549,
     7211,
-    2421
+    1
    ],
    "leaf_script_bytes": 1406,
    "control_block_bytes": 1,
    "design": "A",
-   "pair": "all three in one leaf",
-   "params": "SHRINCS stateful, NAEST-128f two-AES, ML-DSA-44",
-   "max_element": 7210,
+   "pair": "threshold 2-of-3, one leaf",
+   "params": "SHRINCS stateful + NAEST-128f two-AES, ML-DSA slot empty",
+   "max_element": 7211,
    "fits_6000": false,
    "fits_400k": true,
-   "per_block": 329,
-   "x_taproot": 19.79,
-   "x_payment154": 19.73,
-   "note": ""
+   "per_block": 411,
+   "x_taproot": 15.84,
+   "x_payment154": 15.79,
+   "note": "3 items: 2 sigs + 1 empty"
   },
   {
-   "witness_bytes": 16831,
-   "weight_wu": 17379,
-   "vbytes": 4345,
+   "witness_bytes": 9619,
+   "weight_wu": 10167,
+   "vbytes": 2542,
+   "elements": [
+    5778,
+    2421,
+    1
+   ],
+   "leaf_script_bytes": 1406,
+   "control_block_bytes": 1,
+   "design": "A",
+   "pair": "threshold 2-of-3, one leaf",
+   "params": "SHRINCS stateless + ML-DSA-44, NAEST 128f empty",
+   "max_element": 5778,
+   "fits_6000": true,
+   "fits_400k": true,
+   "per_block": 393,
+   "x_taproot": 16.56,
+   "x_payment154": 16.51,
+   "note": "3 items: 2 sigs + 1 empty"
+  },
+  {
+   "witness_bytes": 14409,
+   "weight_wu": 14957,
+   "vbytes": 3740,
    "elements": [
     5778,
     7211,
-    2421
+    1
    ],
    "leaf_script_bytes": 1406,
    "control_block_bytes": 1,
    "design": "A",
-   "pair": "all three in one leaf",
-   "params": "SHRINCS stateless, NAEST-128f two-AES, ML-DSA-44",
-   "max_element": 7210,
+   "pair": "threshold 2-of-3, one leaf",
+   "params": "SHRINCS stateless + NAEST-128f two-AES, ML-DSA slot empty",
+   "max_element": 7211,
    "fits_6000": false,
    "fits_400k": true,
-   "per_block": 230,
-   "x_taproot": 28.3,
-   "x_payment154": 28.21,
-   "note": ""
+   "per_block": 267,
+   "x_taproot": 24.36,
+   "x_payment154": 24.29,
+   "note": "3 items: 2 sigs + 1 empty"
   },
   {
-   "witness_bytes": 9778,
-   "weight_wu": 10326,
-   "vbytes": 2582,
+   "witness_bytes": 4390,
+   "weight_wu": 4938,
+   "vbytes": 1235,
+   "elements": [
+    549,
+    2421,
+    1
+   ],
+   "leaf_script_bytes": 1406,
+   "control_block_bytes": 1,
+   "design": "A",
+   "pair": "threshold 2-of-3, one leaf",
+   "params": "SHRINCS stateful + ML-DSA-44, NAEST 128s empty",
+   "max_element": 2421,
+   "fits_6000": true,
+   "fits_400k": true,
+   "per_block": 810,
+   "x_taproot": 8.04,
+   "x_payment154": 8.02,
+   "note": "3 items: 2 sigs + 1 empty"
+  },
+  {
+   "witness_bytes": 7356,
+   "weight_wu": 7904,
+   "vbytes": 1976,
    "elements": [
     549,
     5387,
-    2421
+    1
    ],
    "leaf_script_bytes": 1406,
    "control_block_bytes": 1,
    "design": "A",
-   "pair": "all three in one leaf",
-   "params": "SHRINCS stateful, NAEST-128s two-AES, ML-DSA-44",
-   "max_element": 5386,
+   "pair": "threshold 2-of-3, one leaf",
+   "params": "SHRINCS stateful + NAEST-128s two-AES, ML-DSA slot empty",
+   "max_element": 5387,
    "fits_6000": true,
    "fits_400k": true,
-   "per_block": 387,
-   "x_taproot": 16.82,
-   "x_payment154": 16.77,
-   "note": ""
+   "per_block": 506,
+   "x_taproot": 12.87,
+   "x_payment154": 12.83,
+   "note": "3 items: 2 sigs + 1 empty"
   },
   {
-   "witness_bytes": 15007,
-   "weight_wu": 15555,
-   "vbytes": 3889,
+   "witness_bytes": 9619,
+   "weight_wu": 10167,
+   "vbytes": 2542,
+   "elements": [
+    5778,
+    2421,
+    1
+   ],
+   "leaf_script_bytes": 1406,
+   "control_block_bytes": 1,
+   "design": "A",
+   "pair": "threshold 2-of-3, one leaf",
+   "params": "SHRINCS stateless + ML-DSA-44, NAEST 128s empty",
+   "max_element": 5778,
+   "fits_6000": true,
+   "fits_400k": true,
+   "per_block": 393,
+   "x_taproot": 16.56,
+   "x_payment154": 16.51,
+   "note": "3 items: 2 sigs + 1 empty"
+  },
+  {
+   "witness_bytes": 12585,
+   "weight_wu": 13133,
+   "vbytes": 3284,
    "elements": [
     5778,
     5387,
-    2421
+    1
    ],
    "leaf_script_bytes": 1406,
    "control_block_bytes": 1,
    "design": "A",
-   "pair": "all three in one leaf",
-   "params": "SHRINCS stateless, NAEST-128s two-AES, ML-DSA-44",
-   "max_element": 5777,
+   "pair": "threshold 2-of-3, one leaf",
+   "params": "SHRINCS stateless + NAEST-128s two-AES, ML-DSA slot empty",
+   "max_element": 5778,
    "fits_6000": true,
    "fits_400k": true,
-   "per_block": 257,
-   "x_taproot": 25.33,
-   "x_payment154": 25.25,
-   "note": ""
+   "per_block": 304,
+   "x_taproot": 21.39,
+   "x_payment154": 21.32,
+   "note": "3 items: 2 sigs + 1 empty"
   }
  ]
 }
