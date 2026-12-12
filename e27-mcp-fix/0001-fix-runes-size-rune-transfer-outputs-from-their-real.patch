@@ -1,0 +1,222 @@
+From 67d29bc82331dafbef048ceb796efc669276e683 Mon Sep 17 00:00:00 2001
+From: simsue-researcher <simsue1234@gmail.com>
+Date: Sun, 13 Dec 2026 04:43:25 +0900
+Subject: [PATCH] fix(runes): size rune-transfer outputs from their real
+ scripts
+
+The rune transfer builder sized the recipient output as P2TR (43 vB) whatever
+the recipient address was, and took the Runestone OP_RETURN as a fixed 50 vB.
+
+- recipient: sized from its own scriptPubKey (P2WPKH 31, P2SH 32, P2PKH 34,
+  P2TR 43, P2WSH 43). A bc1q recipient overpaid 12 vB x feeRate; a 1...
+  recipient underpaid 9 vB x feeRate.
+- rune change: sized from the sender's Taproot address (unchanged value, but no
+  longer a constant).
+- BTC change: sized from the sender's SegWit address.
+- OP_RETURN: measured from the Runestone script actually written (21 vB for the
+  single-edict runestone in the tests) instead of assuming 50.
+
+The layout is fixed, so the script is now built before fee selection and the
+outputs are asserted to still match the edict and pointer indexes.
+---
+ src/transactions/rune-transfer-builder.ts     | 47 +++++++++----
+ .../rune-transfer-builder.test.ts             | 67 ++++++++++++++++---
+ 2 files changed, 89 insertions(+), 25 deletions(-)
+
+diff --git a/src/transactions/rune-transfer-builder.ts b/src/transactions/rune-transfer-builder.ts
+index 39b470c..e968d76 100644
+--- a/src/transactions/rune-transfer-builder.ts
++++ b/src/transactions/rune-transfer-builder.ts
+@@ -16,15 +16,13 @@ import * as btc from "@scure/btc-signer";
+ import type { Network } from "../config/networks.js";
+ import {
+   P2WPKH_INPUT_VBYTES,
+-  P2WPKH_OUTPUT_VBYTES,
+-  P2TR_OUTPUT_VBYTES,
+   P2TR_INPUT_BASE_VBYTES,
+   TX_OVERHEAD_VBYTES,
+   DUST_THRESHOLD,
+ } from "../config/bitcoin-constants.js";
+ import type { UTXO } from "../services/mempool-api.js";
+ import { buildRunestoneScript, parseRuneId, type RuneEdict } from "./runestone-builder.js";
+-import { getBtcNetwork } from "./bitcoin-builder.js";
++import { getBtcNetwork, outputVbytes } from "./bitcoin-builder.js";
+ 
+ export interface RuneTransferOptions {
+   runeId: string;
+@@ -51,8 +49,6 @@ export interface RuneTransferResult {
+   feeInputIndices: number[];
+ }
+ 
+-const OP_RETURN_VBYTES = 50;
+-
+ function sameScript(a: Uint8Array, b: Uint8Array): boolean {
+   if (a.length !== b.length) return false;
+   return a.every((byte, i) => byte === b[i]);
+@@ -132,14 +128,34 @@ export function buildRuneTransfer(options: RuneTransferOptions): RuneTransferRes
+   // the rune change top-up (0 when the rune inputs already cover both outputs).
+   const runeOutputsShortfall = DUST_THRESHOLD + runeChangeOutputSats - runeSats;
+ 
++  // The output layout is fixed, so the Runestone (and therefore its exact
++  // OP_RETURN size) is known before fee selection:
++  //   0: OP_RETURN Runestone
++  //   1: Recipient (rune dust)
++  //   2: Rune change (sender Taproot)
++  //   3: BTC change (sender SegWit, only when it is at least dust)
++  // Sizing the recipient as P2TR was only right for bc1p recipients: a bc1q or
++  // P2WSH recipient is 12 vB smaller, so the fee was overpaid by 12 vB × rate
++  // (and a P2PKH recipient is 9 vB larger, which underpaid). Each output is now
++  // sized from its own scriptPubKey, and the OP_RETURN from the script itself
++  // (a single-edict Runestone is 25–32 vB, not the old fixed 50).
++  const recipientOutputIndex = 1;
++  const runeChangeOutputIndex = 2;
++  const edict: RuneEdict = { block, txIndex, amount, outputIndex: recipientOutputIndex };
++  const runestoneScript = buildRunestoneScript({ edict, changeOutput: runeChangeOutputIndex });
++  const opReturnVbytes = 8 + 1 + runestoneScript.length;
++  const recipientOutputVbytes = outputVbytes(recipientAddress, network);
++  const runeChangeOutputVbytes = outputVbytes(senderTaprootAddress, network);
++  const btcChangeOutputVbytes = outputVbytes(senderAddress, network);
++
+   const vsizeFor = (feeInputCount: number, withBtcChange: boolean) =>
+     TX_OVERHEAD_VBYTES +
+     runeUtxos.length * P2TR_INPUT_BASE_VBYTES +
+     feeInputCount * P2WPKH_INPUT_VBYTES +
+-    OP_RETURN_VBYTES +
+-    P2TR_OUTPUT_VBYTES + // recipient
+-    P2TR_OUTPUT_VBYTES + // rune change
+-    (withBtcChange ? P2WPKH_OUTPUT_VBYTES : 0); // BTC change
++    opReturnVbytes +
++    recipientOutputVbytes + // recipient, by its own address type
++    runeChangeOutputVbytes + // rune change, always the sender's Taproot
++    (withBtcChange ? btcChangeOutputVbytes : 0); // BTC change
+ 
+   const selectedFeeUtxos: UTXO[] = [];
+   let feeTotal = 0;
+@@ -216,11 +232,14 @@ export function buildRuneTransfer(options: RuneTransferOptions): RuneTransferRes
+   const fee = keepBtcChange ? feeWithChange : available;
+   const finalVsize = vsizeFor(selectedFeeUtxos.length, keepBtcChange);
+ 
+-  const recipientOutputIndex = plannedOutputs.findIndex((o) => o.kind === "recipient");
+-  const runeChangeOutputIndex = plannedOutputs.findIndex((o) => o.kind === "rune-change");
+-
+-  const edict: RuneEdict = { block, txIndex, amount, outputIndex: recipientOutputIndex };
+-  const runestoneScript = buildRunestoneScript({ edict, changeOutput: runeChangeOutputIndex });
++  // The plan must still place the recipient and the rune change at the indexes
++  // the Runestone names above, or the pointer would point at the wrong output.
++  if (
++    plannedOutputs[recipientOutputIndex]?.kind !== "recipient" ||
++    plannedOutputs[runeChangeOutputIndex]?.kind !== "rune-change"
++  ) {
++    throw new Error("Rune transfer output layout does not match the Runestone edict and pointer");
++  }
+ 
+   // Outputs are added in the planned order, so the transaction indexes match the
+   // plan's indexes and the pointer written above names the rune change output.
+diff --git a/tests/transactions/rune-transfer-builder.test.ts b/tests/transactions/rune-transfer-builder.test.ts
+index 6fe660a..c44eb71 100644
+--- a/tests/transactions/rune-transfer-builder.test.ts
++++ b/tests/transactions/rune-transfer-builder.test.ts
+@@ -1,6 +1,6 @@
+ import { describe, it, expect } from "vitest";
+ import { secp256k1 } from "@noble/curves/secp256k1.js";
+-import { p2tr, p2wpkh, NETWORK as BTC_MAINNET } from "@scure/btc-signer";
++import { Address, p2tr, p2wpkh, p2sh, p2pkh, NETWORK as BTC_MAINNET } from "@scure/btc-signer";
+ import { buildRuneTransfer, signRuneTransfer } from "../../src/transactions/rune-transfer-builder.js";
+ import { DUST_THRESHOLD } from "../../src/config/bitcoin-constants.js";
+ import type { UTXO } from "../../src/services/mempool-api.js";
+@@ -11,7 +11,8 @@ const segwitPrivateKey = bytes(7);
+ 
+ const taprootPubKey = secp256k1.getPublicKey(taprootPrivateKey, true).slice(1);
+ const segwitPubKey = secp256k1.getPublicKey(segwitPrivateKey, true);
+-const recipientPubKey = secp256k1.getPublicKey(bytes(9), true).slice(1);
++const recipientCompressedPubKey = secp256k1.getPublicKey(bytes(9), true);
++const recipientPubKey = recipientCompressedPubKey.slice(1);
+ 
+ const senderTaprootAddress = p2tr(taprootPubKey, undefined, BTC_MAINNET).address!;
+ const senderTaprootScript = p2tr(taprootPubKey, undefined, BTC_MAINNET).script;
+@@ -187,9 +188,10 @@ describe("buildRuneTransfer", () => {
+       Array.from(senderTaprootScript)
+     );
+     // Sized for exactly two P2TR outputs (recipient, rune change) plus the
+-    // SegWit change: 10.5 + 2*57.5 + 68 + 50 + 2*43 + 31 = 360.5 vB.
+-    expect(result.vsize).toBe(361);
+-    expect(result.fee).toBe(721);
++    // SegWit change, with the Runestone OP_RETURN measured instead of assumed:
++    // 10.5 + 2*57.5 + 68 + 21 + 2*43 + 31 = 331.5 vB.
++    expect(result.vsize).toBe(332);
++    expect(result.fee).toBe(663);
+   });
+ 
+   it("keeps the Taproot rune change output on a full-balance transfer", () => {
+@@ -205,15 +207,15 @@ describe("buildRuneTransfer", () => {
+   });
+ 
+   it("charges the no-change fee when change is dropped and the with-change fee does not fit", () => {
+-    // Without a change output: 10.5 + 57.5 + 68 + 50 + 2*43 = 272 vB -> 544 sats,
+-    // plus the 546-sat rune change top-up = 1,090. With change it would need
+-    // 606 + 546 = 1,152, so 1,100 sats only fit without the change output.
+-    const result = transfer(DUST_THRESHOLD, 1_100);
++    // Without a change output: 10.5 + 57.5 + 68 + 21 + 2*43 = 243 vB -> 486 sats,
++    // plus the 546-sat rune change top-up = 1,032. With change it would need
++    // 545 + 546 = 1,091, so 1,060 sats only fit without the change output.
++    const result = transfer(DUST_THRESHOLD, 1_060);
+ 
+     expect(result.tx.outputsLength).toBe(3);
+     expect(result.btcChange).toBe(0);
+-    expect(result.vsize).toBe(272);
+-    expect(result.fee).toBe(1_100 - DUST_THRESHOLD);
++    expect(result.vsize).toBe(243);
++    expect(result.fee).toBe(1_060 - DUST_THRESHOLD);
+   });
+ 
+   it("refuses a transfer larger than the indexed rune balance", () => {
+@@ -222,6 +224,49 @@ describe("buildRuneTransfer", () => {
+     );
+   });
+ 
++  it("sizes each recipient type from its own script and pays the requested rate", () => {
++    // The recipient output used to be sized as P2TR (43 vB) whatever the address
++    // was: a P2WPKH/P2WSH recipient then overpaid by 12 vB × feeRate and a P2PKH
++    // recipient underpaid by 9 vB × feeRate. Build and sign for every address
++    // type and require the signed vsize to match the estimate and the paid rate
++    // to reach the requested rate.
++    const feeRate = 5;
++    const recipients: Array<[string, string]> = [
++      ["P2WPKH", p2wpkh(recipientCompressedPubKey, BTC_MAINNET).address!],
++      ["P2WSH", Address(BTC_MAINNET).encode({ type: "wsh", hash: new Uint8Array(32).fill(1) })],
++      ["P2TR", recipientAddress],
++      ["P2SH", p2sh(p2wpkh(recipientCompressedPubKey, BTC_MAINNET), BTC_MAINNET).address!],
++      ["P2PKH", p2pkh(recipientCompressedPubKey, BTC_MAINNET).address!],
++    ];
++
++    for (const [kind, address] of recipients) {
++      const result = buildRuneTransfer({
++        runeId: "840000:1",
++        amount: 10n,
++        runeUtxos: [utxo(DUST_THRESHOLD, 0)],
++        runeBalance: 20n,
++        feeUtxos: [utxo(100_000, 1)],
++        recipientAddress: address,
++        feeRate,
++        senderPubKey: segwitPubKey,
++        senderTaprootPubKey: taprootPubKey,
++        senderAddress: senderSegwitAddress,
++        senderTaprootAddress,
++        network: "mainnet",
++      });
++      const signed = signRuneTransfer(
++        result.tx,
++        taprootPrivateKey,
++        segwitPrivateKey,
++        result.taprootInputIndices,
++        result.feeInputIndices
++      );
++
++      expect(Math.abs(result.vsize - signed.vsize), `${kind} estimate vs signed`).toBeLessThanOrEqual(1);
++      expect(result.fee / signed.vsize, `${kind} paid rate`).toBeGreaterThanOrEqual(feeRate);
++    }
++  });
++
+   it("signs the mixed taproot and segwit inputs", () => {
+     // A P2TR input needs its untweaked internal key (tapInternalKey), or
+     // signIdx cannot derive the tweaked key and throws "No taproot scripts signed".
