@@ -1,0 +1,26 @@
+{
+ "tip_height": 979753,
+ "tip_hash": "000000000000000000006b69b55c2cd3f4e3ed6766a5d4aff660a3d3d9454ff9",
+ "tip_time": "2026-12-12T04:38:09Z",
+ "measured_at_utc": "2026-12-12T04:54:53Z",
+ "recent_block_interval_s": 732.8571428571429,
+ "recent_blocks_day": 117.89473684210526,
+ "recent_window_n": 15,
+ "b144_error": "HTTP Error 430: unknown status",
+ "fees": {
+  "fastestFee": 3,
+  "halfHourFee": 1,
+  "hourFee": 1,
+  "economyFee": 1,
+  "minimumFee": 1
+ },
+ "utxo_count": 162652733.0,
+ "utxo_count_at": "2026-12-09T06:14:23Z",
+ "utxo_count_min30d": 162641874.0,
+ "utxo_count_max30d": 164511407.0,
+ "blockchair_try0": "HTTP Error 430: unknown status",
+ "circulation_btc": 20124202.29155096,
+ "price_usd": 47635,
+ "blockchair_height": 979753,
+ "blocks_24h_blockchair": 109
+}
