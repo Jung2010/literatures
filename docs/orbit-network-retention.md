@@ -35,6 +35,13 @@ therefore *accurate*, not a rendering bug.
    `workflow_dispatch` — rebuild `data/network.json` + `docs/network.html`. That is post-window
    work and therefore scores.
 
+## Re-verified against today's main (06:12 KST)
+
+`main` had moved to `b2ecda3` (a 6-hourly network refresh, 12-12 19:19 Z). Rehearsed again:
+`git merge -X ours origin/window/w5-onchain-quote` on `b2ecda3` → one merge commit
+(`f82b720`), no conflicts, `npm test` **141/141 pass** on the merged tree. For reference,
+`main` alone is **85/85** — the 141 is the merged tree, not main.
+
 ## The patch
 
 `docs/b43-network-retention-clamp.patch` (one commit, `orbit-meter` @ `346bfe7`-era `main`):
