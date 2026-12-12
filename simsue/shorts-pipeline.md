@@ -53,6 +53,8 @@
 | 01-03 13:00 | simsue_payroll_short.mp4 | qvNCcpZ1A8w |
 | 01-04 10:00 | simsue_penalty_short.mp4 | 5Sn7xmnRXEQ |
 | 01-04 13:00 | simsue_line12f_short.mp4 | GCBgP3pPmxs |
+| 01-05 10:00 | simsue_medical_short.mp4 | bIXO7zBQdtw |
+| 01-05 13:00 | simsue_mortgage_short.mp4 | tzIfLDuOn3k |
 - 조건: 아동용 아님 · 검사 "발견된 문제가 없습니다" · 설명에 출처·가정·"Not tax advice" 유지.
 - 12-26 10:00은 3:03 롱폼(1080×1920), 나머지는 40~54초 숏폼.
 
