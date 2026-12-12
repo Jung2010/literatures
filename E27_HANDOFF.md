@@ -106,3 +106,22 @@ Vectors tested and the verifier's answer (all with a valid signature):
 No distinct new class was found in this pass; the obvious surface is already fixed. The Case pays
 500 sats per confirmed Clue with `pledged: false`, so the effort/return is poor unless a new Case
 opens with few leads.
+
+## 2e. CCIP-028 / MIA rung — prep for the next audit-bounty round (12-13 04:4x)
+The poster reposts these Clarity audits after every fix round (see the paid list: Jing/CityCoins/Thin Lark
+bounties pay 5,000–21,000 sats). Cloned `citycoins/ccip028` and fetched `pull/11/head` (`3d5dd24`,
+"fix(ccd015): recall STX to the rewards treasury; 3-day initial cross delay") into
+`e27-ccip028/upstream` (gitignored). Scope files: `contracts/rungs/mia-rung.clar` (784),
+`mia-rung-dispatch.clar` (229), `extensions/ccd015-redemption-book-mia-stx.clar` (720).
+
+Mechanics learned (so the next pass starts at the math, not at zero):
+- Pooled redemption: `unfilled-index` = MIA per (scaled) share ×1e12; `proceeds-index` = STX per share ×1e18
+  with a carry; `earned()` folds four scale steps and floors once per step; `settle-proceeds` pays `owed`
+  STX and returns `back` MIA for closed epochs only.
+- `sync()` rescales when the index falls under `MINT_FLOOR` (1e9): scale+1, index×1000, shares÷1000,
+  records `scale-start`. `roll-tail()` closes the epoch, re-arms index = SCALE and total-shares = 0.
+- `carried(shares, from, to)` returns **0** when `to - from > MAX_SCALE_STEPS (3)`. That would zero a
+  member's MIA, but reaching it needs four 1000× index collapses inside one epoch while `SOLD_OUT_DUST`
+  (10 uMIA) would have closed the epoch long before — recorded as *unreachable in practice*, not a claim.
+- Next avenues if a new round opens: the dust refund in `ccd015-redemption-book` partial fills (<10k MIA),
+  `pull-to-held-mia`/`push-to-market` rounding, and `count-reserve-claim` when the last member settles.
