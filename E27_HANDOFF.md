@@ -7,8 +7,10 @@
 - Latest posting 12-12 05:50Z. No new bounty appeared in this run (checked 02:05 / 02:15 / 02:20 / 02:3x).
 - Lead slots: 3 submissions in the last 24 h (12-12 05:41/12:47/13:20Z) → **2 free**; the 14:22:51 KST
   window is the next hard reference, but any new posting can be fired immediately with 15-min spacing.
-- Our 17 entries are all still `open` (judging 12-15…12-19). 15/17 artifacts alive; 2 dead gists
-  (`mxe6ozuj…`, `mxe6m686…`) are unrepairable because the URL is inside the signature.
+- Our 17 entries are all still `open` (judging 12-15…12-19). **All 17 artifacts answer 200** at
+  12-13 02:3x (245,500 sats total) — E26's "2 dead gists" was a measurement error: both gist pages
+  serve their real titles (`40ac7970…` SHRINCS, `3a013320…` 2-of-3 PQ). 10 entries still depend on
+  pastes.dev, which is the only remaining expiry risk before judging.
 - **New tool (this run):** `tools/fire_aibtc.py <bounty-id> <artifact-dir> <message-file> [--go]`
   — runs the duplicate preflight, copies the artifact into this repo, pushes, and submits the
   permanent `github.com/Jung2010/literatures/tree/main/bounty-<id>` URL. No pastes.dev/gist at all.
