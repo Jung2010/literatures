@@ -92,3 +92,21 @@ node e28rescale2.mjs                       # scripted rescale/roll walk with the
 `npx vitest run` cannot be used in this workspace (vitest starts a local server and `localhost` does not
 resolve here: `getaddrinfo ENOTFOUND`). The Clarinet SDK itself works when driven from a plain node script,
 which is why the harness above does not use vitest.
+
+## Replay set for the next round (`e28repros.mjs`)
+
+The poster reposts this audit after every fix round, so the fastest way to a *new* valid finding next
+time is to replay the findings that were already accepted and look for a partial fix. `e28repros.mjs`
+does that on a fresh simnet, one section per finding, and prints `REPRODUCED` / `FIXED`:
+
+| id | finding (who reported it) | at `3d5dd24` |
+|---|---|---|
+| R1 | the under-10k dust refund removes a 10,000 MIA rung's seat, and `push` cannot re-seat it (`mxjpalmn`, `mxjskoto`, `mxjubybg`) | REPRODUCED — 1 µSTX cross → `acquired u513`, offer `none`, rung holds 9,999,999,487 µMIA, `push` → `(ok false)` |
+| R2 | a permissionless `push()` re-queues a seated rung behind a same-price regular offer (`mxjhbhq`, `mxjmaf4n`) | REPRODUCED — book order flips from [rung, seller] to [seller, rung] |
+| R3 | `update-par` leaves the seated rung ask stale and the next cross fills it there (`mxjhuagd`) | REPRODUCED — par 199,798 → 199,998 after a 100M MIA burn + `update-par`; the cross still pays the old ask, the member is 1,950,000 µSTX (1.95 STX per 1M MIA) short |
+
+Full output at head `3d5dd24`: `repros-output-3d5dd24.txt`. Run one section with
+`node e28repros.mjs dust|push|par` (substring match on the section name).
+
+Harness note: `stx-account` for the mining treasury does not move when STX is transferred to it in this
+harness, so R3 raises par by burning MIA (supply down) instead of by funding the treasury.

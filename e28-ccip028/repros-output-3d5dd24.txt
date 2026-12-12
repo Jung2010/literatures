@@ -1,0 +1,22 @@
+rung MIA: 9999999487
+push -> (ok false)
+offer after push: none
+
+### R2 permissionless push() re-queues a seated rung behind a same-price offer: REPRODUCED
+rung offer 1000000000000 @ 1948030500
+seller places the same price -> (ok true)
+book before push: (list (tuple (amount u1000000000000) (owner ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.mia-rung-250-v1) (ustx u1948030500)) (tuple (amount u1000000000000) (owner ST3PF13W7Z0RRM42A8VZRVFQ75SV1K26RXEP8YGKJ) (ustx u1948030500)))
+push (permissionless) -> (ok false)
+book after push: (list (tuple (amount u1000000000000) (owner ST3PF13W7Z0RRM42A8VZRVFQ75SV1K26RXEP8YGKJ) (ustx u1948030500)) (tuple (amount u1000000000000) (owner ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.mia-rung-250-v1) (ustx u1948030500)))
+
+### R3 a par update leaves the seated rung ask stale and a cross fills it there: REPRODUCED
+par at deposit 199798, offer (some (tuple (amount u1000000000000) (owner ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.mia-rung-250-v1) (ustx u1948030500)))
+burn 100M MIA -> (ok true)
+par after update-par 199998 (+10 bps), rung offer still (some (tuple (amount u1000000000000) (owner ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.mia-rung-250-v1) (ustx u1948030500)))
+cross -> (ok (tuple (acquired u1000000000000) (spent u1948030500)))
+member got 1948030500 uSTX; at the new par it should get 1949980500 (short 1950000)
+
+--- summary ---
+REPRODUCED	R1 dust refund removes a minimum rung seat
+REPRODUCED	R2 permissionless push() re-queues a seated rung behind a same-price offer
+REPRODUCED	R3 a par update leaves the seated rung ask stale and a cross fills it there
