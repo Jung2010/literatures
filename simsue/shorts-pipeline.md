@@ -68,8 +68,9 @@
 | 2027-01-08 10:00 | simsue_inheritira_short.mp4 | 4cdytqVTWo0 |
 | 2027-01-08 13:00 | simsue_eic_short.mp4 | Ja6h3slUfrU |
 | 2027-01-09 10:00 | simsue_amt_short.mp4 | tA92u0FiFfE |
+| 2027-01-09 13:00 | simsue_capgains_short.mp4 | yUGOXihmcR8 |
 - 전건 "아니요, 아동용이 아닙니다" · 검사 "발견된 문제가 없습니다" · 예약 확인 문구 실측.
-- B43 누적 7편, 예약 라인은 2027-01-09 10:00까지. 다음은 2027-01-09 13:00부터.
+- B43 누적 8편, 예약 라인은 2027-01-09 13:00까지. 다음은 2027-01-10 10:00(simsue_savers_short.mp4, 메타데이터 검증 완료)부터.
 - 메타데이터 md가 없거나 부실한 파일: irmaa2026, ltcpremium, backdoor — 쓰려면 제목·설명을 새로 검증해 만들 것. 나머지 큐(md 완비): capgains, caploss, fsa, hsa, savers, qbi400, rothcatch, wagecap, w4step2, senior, successor, itemize, itemlimit, kiddie, homesale, hoh, eic(사용), amt(사용) 등.
 - Studio 업로드 실측 팁: 업로드 직후 '세부정보' 저장이 늦게 끝나므로 제목·설명 입력 후 '아니요, 아동용이 아닙니다'를 누르고, 공개 상태 탭에서 예약을 펼쳐 날짜(달력에서 연도 넘김)와 시간(텍스트박스에 '오전/오후 H:MM' 입력 → 드롭다운 선택) 순으로 지정해야 확정된다.
 - 예약 후 목록의 "동영상" 탭에는 예약분이 안 보인다(62개는 기존 영상) — "Shorts" 탭 또는 업로드 URL에서 확인.
