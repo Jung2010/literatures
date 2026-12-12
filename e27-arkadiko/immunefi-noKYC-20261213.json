@@ -1,0 +1,1141 @@
+[
+ {
+  "project": "Rysk Finance",
+  "slug": "rysk-finance",
+  "maxBountyUsd": 150000,
+  "launchDate": "2026-12-03",
+  "updatedDate": "2026-12-11",
+  "languages": [],
+  "ecosystems": [],
+  "productTypes": []
+ },
+ {
+  "project": "Lido Lend",
+  "slug": "lido-lend",
+  "maxBountyUsd": 2000000,
+  "launchDate": "2026-11-27",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Solidity",
+   "Typescript"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Lending"
+  ]
+ },
+ {
+  "project": "Metric",
+  "slug": "metric",
+  "maxBountyUsd": 500000,
+  "launchDate": "2026-11-10",
+  "updatedDate": "2026-12-11",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH",
+   "BSC"
+  ],
+  "productTypes": [
+   "DEX"
+  ]
+ },
+ {
+  "project": "SP1",
+  "slug": "sp1",
+  "maxBountyUsd": 15000,
+  "launchDate": "2026-09-21",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "Rust",
+   "Go"
+  ],
+  "ecosystems": [],
+  "productTypes": [
+   "Zero-Knowledge Proofs"
+  ]
+ },
+ {
+  "project": "DAWN USD.infra Vault",
+  "slug": "dawn",
+  "maxBountyUsd": 50000,
+  "launchDate": "2026-07-12",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "Rust",
+   "Typescript",
+   "NextJS"
+  ],
+  "ecosystems": [
+   "Solana"
+  ],
+  "productTypes": [
+   "Staking",
+   "Liquid Staking"
+  ]
+ },
+ {
+  "project": "GMTrade",
+  "slug": "gmtrade",
+  "maxBountyUsd": 100000,
+  "launchDate": "2026-07-06",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Rust"
+  ],
+  "ecosystems": [
+   "Solana"
+  ],
+  "productTypes": [
+   "Perpetuals"
+  ]
+ },
+ {
+  "project": "Alchemix",
+  "slug": "alchemix-1",
+  "maxBountyUsd": 150000,
+  "launchDate": "2026-02-26",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Arbitrum",
+   "ETH",
+   "Optimism",
+   "Base"
+  ],
+  "productTypes": [
+   "CDP",
+   "DAO",
+   "Lending",
+   "Synthetic Assets",
+   "Token",
+   "Yield Aggregator",
+   "Asset Management"
+  ]
+ },
+ {
+  "project": "Hermetica",
+  "slug": "hermetica",
+  "maxBountyUsd": 100000,
+  "launchDate": "2026-02-12",
+  "updatedDate": "2026-12-04",
+  "languages": [],
+  "ecosystems": [],
+  "productTypes": []
+ },
+ {
+  "project": "Twyne",
+  "slug": "twyne",
+  "maxBountyUsd": 50000,
+  "launchDate": "2026-01-16",
+  "updatedDate": "2026-12-09",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Lending"
+  ]
+ },
+ {
+  "project": "Zest Protocol V2",
+  "slug": "zest-protocol-v2",
+  "maxBountyUsd": 100000,
+  "launchDate": "2026-01-15",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "Clarity"
+  ],
+  "ecosystems": [
+   "Stacks"
+  ],
+  "productTypes": [
+   "Lending"
+  ]
+ },
+ {
+  "project": "Enzyme Onyx",
+  "slug": "enzyme-onyx",
+  "maxBountyUsd": 200000,
+  "launchDate": "2025-09-04",
+  "updatedDate": "2026-11-25",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Asset Management"
+  ]
+ },
+ {
+  "project": "Aster",
+  "slug": "aster",
+  "maxBountyUsd": 200000,
+  "launchDate": "2025-04-16",
+  "updatedDate": "2026-12-04",
+  "languages": [],
+  "ecosystems": [],
+  "productTypes": []
+ },
+ {
+  "project": "Arkadiko",
+  "slug": "arkadiko",
+  "maxBountyUsd": 100000,
+  "launchDate": "2024-06-03",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Clarity"
+  ],
+  "ecosystems": [],
+  "productTypes": [
+   "Stablecoin"
+  ]
+ },
+ {
+  "project": "StackingDAO",
+  "slug": "stackingdao",
+  "maxBountyUsd": 100000,
+  "launchDate": "2024-02-04",
+  "updatedDate": "2026-09-02",
+  "languages": [
+   "Clarity"
+  ],
+  "ecosystems": [
+   "Stacks"
+  ],
+  "productTypes": [
+   "DEX",
+   "Staking"
+  ]
+ },
+ {
+  "project": "Velvet Capital",
+  "slug": "velvetcapital",
+  "maxBountyUsd": 51000,
+  "launchDate": "2023-12-15",
+  "updatedDate": "2026-12-04",
+  "languages": [],
+  "ecosystems": [
+   "BSC"
+  ],
+  "productTypes": [
+   "Asset Management"
+  ]
+ },
+ {
+  "project": "mETH Protocol",
+  "slug": "mETH",
+  "maxBountyUsd": 500000,
+  "launchDate": "2023-11-28",
+  "updatedDate": "2026-12-04",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [],
+  "productTypes": [
+   "Staking"
+  ]
+ },
+ {
+  "project": "Spark",
+  "slug": "sparklend",
+  "maxBountyUsd": 5000000,
+  "launchDate": "2023-11-01",
+  "updatedDate": "2026-12-11",
+  "languages": [],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Lending"
+  ]
+ },
+ {
+  "project": "GammaSwap",
+  "slug": "gammaswap",
+  "maxBountyUsd": 40000,
+  "launchDate": "2023-09-29",
+  "updatedDate": "2026-12-04",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Arbitrum"
+  ],
+  "productTypes": [
+   "AMM",
+   "DEX",
+   "Derivatives",
+   "Lending",
+   "Options",
+   "Perpetuals"
+  ]
+ },
+ {
+  "project": "Extra Finance",
+  "slug": "extrafinance",
+  "maxBountyUsd": 100000,
+  "launchDate": "2023-09-08",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Optimism"
+  ],
+  "productTypes": [
+   "Lending",
+   "Yield Aggregator"
+  ]
+ },
+ {
+  "project": "Utix",
+  "slug": "utix",
+  "maxBountyUsd": 500000,
+  "launchDate": "2023-07-26",
+  "updatedDate": "2026-12-04",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Services"
+  ]
+ },
+ {
+  "project": "Stader for ETH",
+  "slug": "staderforeth",
+  "maxBountyUsd": 1000000,
+  "launchDate": "2023-07-08",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Staking"
+  ]
+ },
+ {
+  "project": "Rhino.fi",
+  "slug": "rhinofi",
+  "maxBountyUsd": 2000000,
+  "launchDate": "2023-06-30",
+  "updatedDate": "2026-12-04",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Arbitrum",
+   "BSC",
+   "ETH",
+   "Optimism",
+   "Polygon",
+   "Polygon zkEVM",
+   "zkSync",
+   "Starknet",
+   "Tron",
+   "Base"
+  ],
+  "productTypes": [
+   "Bridge",
+   "Crosschain Liquidity"
+  ]
+ },
+ {
+  "project": "Threshold Network",
+  "slug": "thresholdnetwork",
+  "maxBountyUsd": 100000,
+  "launchDate": "2023-04-28",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "JavaScript",
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Arbitrum",
+   "ETH",
+   "Base"
+  ],
+  "productTypes": [
+   "Bridge"
+  ]
+ },
+ {
+  "project": "Raydium",
+  "slug": "raydium",
+  "maxBountyUsd": 505000,
+  "launchDate": "2023-04-25",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Rust"
+  ],
+  "ecosystems": [
+   "Solana"
+  ],
+  "productTypes": [
+   "AMM"
+  ]
+ },
+ {
+  "project": "IPOR",
+  "slug": "ipor",
+  "maxBountyUsd": 1000,
+  "launchDate": "2023-04-11",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Arbitrum",
+   "ETH"
+  ],
+  "productTypes": [
+   "AMM",
+   "Asset Management",
+   "DEX",
+   "Derivatives",
+   "L2",
+   "Staking"
+  ]
+ },
+ {
+  "project": "Hydration",
+  "slug": "hydration",
+  "maxBountyUsd": 222222,
+  "launchDate": "2023-02-20",
+  "updatedDate": "2026-11-30",
+  "languages": [
+   "Rust"
+  ],
+  "ecosystems": [
+   "Polkadot"
+  ],
+  "productTypes": [
+   "AMM",
+   "DEX",
+   "Staking"
+  ]
+ },
+ {
+  "project": "Flux Finance",
+  "slug": "fluxfinance",
+  "maxBountyUsd": 550000,
+  "launchDate": "2023-02-08",
+  "updatedDate": "2026-12-04",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Lending"
+  ]
+ },
+ {
+  "project": "BlockPI Network",
+  "slug": "blockpinetwork",
+  "maxBountyUsd": 5000,
+  "launchDate": "2022-11-11",
+  "updatedDate": "2026-11-21",
+  "languages": [],
+  "ecosystems": [
+   "Arbitrum",
+   "Avalanche",
+   "BSC",
+   "Base",
+   "Cronos",
+   "ETH",
+   "Fantom",
+   "Gnosis",
+   "Klaytn",
+   "Linea",
+   "Meter",
+   "Oasis",
+   "Optimism",
+   "Polygon",
+   "Scroll",
+   "Starknet",
+   "Viction",
+   "zkSync"
+  ],
+  "productTypes": [
+   "Services"
+  ]
+ },
+ {
+  "project": "Beets",
+  "slug": "beets",
+  "maxBountyUsd": 200000,
+  "launchDate": "2022-09-16",
+  "updatedDate": "2026-12-04",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Fantom",
+   "Optimism"
+  ],
+  "productTypes": [
+   "AMM",
+   "DEX",
+   "Liquid Staking",
+   "Token"
+  ]
+ },
+ {
+  "project": "JustLend DAO",
+  "slug": "justlenddao",
+  "maxBountyUsd": 50000,
+  "launchDate": "2022-08-31",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Tron"
+  ],
+  "productTypes": [
+   "Lending",
+   "Liquid Staking"
+  ]
+ },
+ {
+  "project": "Symbiosis",
+  "slug": "symbiosis",
+  "maxBountyUsd": 100000,
+  "launchDate": "2022-08-18",
+  "updatedDate": "2026-12-04",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Avalanche",
+   "BSC",
+   "ETH",
+   "Polygon",
+   "Arbitrum",
+   "Base",
+   "Bitcoin",
+   "Boba Network",
+   "Cronos",
+   "Manta",
+   "Mantle",
+   "Metis",
+   "Rootstock",
+   "Sei",
+   "Sonic",
+   "Telos",
+   "TON",
+   "Tron"
+  ],
+  "productTypes": [
+   "AMM",
+   "Bridge",
+   "Crosschain Liquidity",
+   "DAO",
+   "DEX"
+  ]
+ },
+ {
+  "project": "Ankr",
+  "slug": "ankr",
+  "maxBountyUsd": 500000,
+  "launchDate": "2022-07-21",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "JavaScript",
+   "Vyper"
+  ],
+  "ecosystems": [
+   "BSC",
+   "ETH",
+   "Polygon"
+  ],
+  "productTypes": [
+   "Services",
+   "Liquid Staking"
+  ]
+ },
+ {
+  "project": "Lista DAO",
+  "slug": "listadao",
+  "maxBountyUsd": 1000000,
+  "launchDate": "2022-06-16",
+  "updatedDate": "2026-12-07",
+  "languages": [
+   "JavaScript",
+   "Solidity"
+  ],
+  "ecosystems": [
+   "BSC"
+  ],
+  "productTypes": [
+   "Lending",
+   "Stablecoin",
+   "Yield Aggregator"
+  ]
+ },
+ {
+  "project": "Orca",
+  "slug": "orca",
+  "maxBountyUsd": 500000,
+  "launchDate": "2022-05-19",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Rust"
+  ],
+  "ecosystems": [
+   "Solana"
+  ],
+  "productTypes": [
+   "AMM",
+   "Crosschain Liquidity"
+  ]
+ },
+ {
+  "project": "Hashflow",
+  "slug": "hashflow",
+  "maxBountyUsd": 50000,
+  "launchDate": "2022-03-29",
+  "updatedDate": "2026-12-04",
+  "languages": [],
+  "ecosystems": [
+   "Arbitrum",
+   "Avalanche",
+   "BSC",
+   "ETH",
+   "Optimism",
+   "Polygon",
+   "Solana"
+  ],
+  "productTypes": [
+   "DEX Aggregator",
+   "Staking"
+  ]
+ },
+ {
+  "project": "Gnosis Chain",
+  "slug": "gnosischain",
+  "maxBountyUsd": 2000000,
+  "launchDate": "2022-02-11",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "BSC",
+   "ETH"
+  ],
+  "productTypes": [
+   "Crosschain Liquidity",
+   "L1"
+  ]
+ },
+ {
+  "project": "Sky",
+  "slug": "sky",
+  "maxBountyUsd": 10000000,
+  "launchDate": "2022-02-10",
+  "updatedDate": "2026-12-11",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "CDP",
+   "Lending",
+   "Staking"
+  ]
+ },
+ {
+  "project": "deBridge",
+  "slug": "debridge",
+  "maxBountyUsd": 200000,
+  "launchDate": "2022-01-21",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Arbitrum",
+   "Avalanche",
+   "BSC",
+   "ETH",
+   "Fantom",
+   "Heco",
+   "Polygon"
+  ],
+  "productTypes": [
+   "Bridge",
+   "Crosschain Liquidity",
+   "DEX"
+  ]
+ },
+ {
+  "project": "Olympus",
+  "slug": "olympus",
+  "maxBountyUsd": 3333333,
+  "launchDate": "2022-01-06",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Arbitrum",
+   "Avalanche",
+   "Boba Network",
+   "ETH",
+   "Fantom",
+   "Optimism",
+   "Polygon"
+  ],
+  "productTypes": [
+   "DAO",
+   "Token"
+  ]
+ },
+ {
+  "project": "Marinade",
+  "slug": "marinade",
+  "maxBountyUsd": 250000,
+  "launchDate": "2021-12-01",
+  "updatedDate": "2026-12-04",
+  "languages": [
+   "Rust"
+  ],
+  "ecosystems": [
+   "Solana"
+  ],
+  "productTypes": [
+   "Staking"
+  ]
+ },
+ {
+  "project": "Origin Protocol",
+  "slug": "originprotocol",
+  "maxBountyUsd": 1000000,
+  "launchDate": "2021-11-22",
+  "updatedDate": "2026-12-07",
+  "languages": [
+   "JavaScript",
+   "Solidity",
+   "Typescript"
+  ],
+  "ecosystems": [
+   "ETH",
+   "Base",
+   "Arbitrum"
+  ],
+  "productTypes": [
+   "Stablecoin",
+   "Liquid Staking",
+   "AMM"
+  ]
+ },
+ {
+  "project": "dHEDGE",
+  "slug": "dhedge",
+  "maxBountyUsd": 50000,
+  "launchDate": "2021-11-09",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Arbitrum",
+   "Base",
+   "ETH",
+   "Optimism",
+   "Polygon"
+  ],
+  "productTypes": [
+   "Asset Management"
+  ]
+ },
+ {
+  "project": "GMX",
+  "slug": "gmx",
+  "maxBountyUsd": 5000000,
+  "launchDate": "2021-10-20",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "JavaScript",
+   "Solidity",
+   "Typescript"
+  ],
+  "ecosystems": [
+   "Arbitrum",
+   "Avalanche"
+  ],
+  "productTypes": [
+   "AMM",
+   "DEX"
+  ]
+ },
+ {
+  "project": "Gamma",
+  "slug": "gamma",
+  "maxBountyUsd": 50000,
+  "launchDate": "2021-10-08",
+  "updatedDate": "2026-12-04",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "AMM",
+   "Liquid Staking"
+  ]
+ },
+ {
+  "project": "Instadapp",
+  "slug": "instadapp",
+  "maxBountyUsd": 500000,
+  "launchDate": "2021-09-20",
+  "updatedDate": "2026-11-25",
+  "languages": [
+   "Solidity",
+   "Move"
+  ],
+  "ecosystems": [
+   "Avalanche",
+   "BSC",
+   "Optimism",
+   "Polygon",
+   "ETH",
+   "SUI"
+  ],
+  "productTypes": [
+   "L1",
+   "L2",
+   "Wallet"
+  ]
+ },
+ {
+  "project": "BENQI",
+  "slug": "benqi",
+  "maxBountyUsd": 500000,
+  "launchDate": "2021-08-19",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "ReactJS",
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Avalanche"
+  ],
+  "productTypes": [
+   "Lending",
+   "Liquid Staking"
+  ]
+ },
+ {
+  "project": "Beefy Finance",
+  "slug": "beefyfinance",
+  "maxBountyUsd": 75000,
+  "launchDate": "2021-07-15",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Polygon"
+  ],
+  "productTypes": [
+   "Yield Aggregator"
+  ]
+ },
+ {
+  "project": "Yearn Finance",
+  "slug": "yearnfinance",
+  "maxBountyUsd": 200000,
+  "launchDate": "2021-07-01",
+  "updatedDate": "2026-12-11",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Lending",
+   "Yield Aggregator"
+  ]
+ },
+ {
+  "project": "Ichi",
+  "slug": "ichi",
+  "maxBountyUsd": 50000,
+  "launchDate": "2021-06-17",
+  "updatedDate": "2026-12-04",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Stablecoin"
+  ]
+ },
+ {
+  "project": "Lido",
+  "slug": "lido",
+  "maxBountyUsd": 2000000,
+  "launchDate": "2021-05-22",
+  "updatedDate": "2026-12-05",
+  "languages": [
+   "Solidity",
+   "Vyper"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "DAO",
+   "Liquid Staking",
+   "Staking"
+  ]
+ },
+ {
+  "project": "DeFi Saver",
+  "slug": "defisaver",
+  "maxBountyUsd": 350000,
+  "launchDate": "2021-04-21",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Asset Management"
+  ]
+ },
+ {
+  "project": "Enzyme Blue",
+  "slug": "enzymefinance",
+  "maxBountyUsd": 200000,
+  "launchDate": "2021-03-29",
+  "updatedDate": "2026-11-25",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH",
+   "Polygon"
+  ],
+  "productTypes": [
+   "Asset Management"
+  ]
+ },
+ {
+  "project": "PancakeSwap",
+  "slug": "pancakeswap",
+  "maxBountyUsd": 1000000,
+  "launchDate": "2021-03-28",
+  "updatedDate": "2026-12-03",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "BSC"
+  ],
+  "productTypes": [
+   "AMM",
+   "DEX"
+  ]
+ },
+ {
+  "project": "SushiSwap",
+  "slug": "sushiswap",
+  "maxBountyUsd": 200000,
+  "launchDate": "2021-03-26",
+  "updatedDate": "2026-12-06",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Arbitrum",
+   "Avalanche",
+   "BSC",
+   "Celo",
+   "ETH",
+   "Fantom",
+   "Gnosis",
+   "Harmony",
+   "Heco",
+   "Kava",
+   "Linea",
+   "Metis",
+   "Moonbeam",
+   "Optimism",
+   "Polygon"
+  ],
+  "productTypes": [
+   "AMM",
+   "DEX",
+   "Staking"
+  ]
+ },
+ {
+  "project": "Pareto Credit",
+  "slug": "pareto",
+  "maxBountyUsd": 50000,
+  "launchDate": "2021-03-25",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Yield Aggregator"
+  ]
+ },
+ {
+  "project": "Synthetix",
+  "slug": "synthetix",
+  "maxBountyUsd": 100000,
+  "launchDate": "2021-03-05",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "Solidity",
+   "JavaScript"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "DAO",
+   "DEX",
+   "Perpetuals",
+   "Staking"
+  ]
+ },
+ {
+  "project": "Nexus Mutual",
+  "slug": "nexusmutual",
+  "maxBountyUsd": 25000,
+  "launchDate": "2021-02-23",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "Insurance"
+  ]
+ },
+ {
+  "project": "Mt Pelerin",
+  "slug": "mtpelerin",
+  "maxBountyUsd": 3500,
+  "launchDate": "2021-02-08",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Arbitrum",
+   "Avalanche",
+   "BSC",
+   "Base",
+   "Bitcoin",
+   "ETH",
+   "Gnosis",
+   "Optimism",
+   "Polygon",
+   "Rootstock",
+   "Tezos",
+   "Celo",
+   "zkSync",
+   "Lightning",
+   "Sonic",
+   "xDAI / Gnosis Chain"
+  ],
+  "productTypes": [
+   "Bridge",
+   "CEX",
+   "Wallet"
+  ]
+ },
+ {
+  "project": "Charm",
+  "slug": "charm",
+  "maxBountyUsd": 6000,
+  "launchDate": "2021-02-05",
+  "updatedDate": "2026-11-21",
+  "languages": [
+   "Solidity"
+  ],
+  "ecosystems": [
+   "ETH"
+  ],
+  "productTypes": [
+   "AMM",
+   "Options"
+  ]
+ },
+ {
+  "project": "Harvest Finance",
+  "slug": "harvest",
+  "maxBountyUsd": 100000,
+  "launchDate": "2020-12-02",
+  "updatedDate": "2026-11-20",
+  "languages": [
+   "JavaScript",
+   "Solidity"
+  ],
+  "ecosystems": [
+   "Arbitrum",
+   "BSC",
+   "ETH",
+   "Polygon"
+  ],
+  "productTypes": [
+   "L2",
+   "Yield Aggregator"
+  ]
+ },
+ {
+  "project": "Obyte",
+  "slug": "obyte",
+  "maxBountyUsd": 50000,
+  "launchDate": "2020-12-01",
+  "updatedDate": "2026-11-27",
+  "languages": [
+   "JavaScript"
+  ],
+  "ecosystems": [
+   "Obyte"
+  ],
+  "productTypes": [
+   "L1",
+   "Wallet"
+  ]
+ }
+]
