@@ -8,13 +8,12 @@ Does, in order and with one measured KST clock:
      Immunefi no-KYC diff) and echoes its line.
   2. `slot_events` insert and `slot_survival` upsert on slot-plane, keyed `🧪 E` (the key the
      screen reads; the slot number goes in the note).
-  3. Rewrites the timestamp of the `🧪 E27 | … 생존 | …` line on the Notion survival page in
-     place, leaving the rest of the line as it is.
+  3. Rewrites the `🧪 E<nn> | … 생존 | …` line on the Notion survival page in place, keeping the
+     slot number in SLOT_NO (bump it when a new slot takes over).
 
 Run it every 5–10 minutes while the slot is alive.
 """
 import json
-import re
 import subprocess
 import sys
 import time
@@ -25,6 +24,7 @@ U = "https://faprpsguqkmcomhynkne.supabase.co"
 K = "sb_publishable_dS6k56JpEZqV1DEnirzIJQ_Vu3itGyI"
 S = "simsue-slot-2026"
 SLOT = "🧪 E"
+SLOT_NO = "E28"
 NOTION_PAGE = "434d0d7d-ff4a-81ae-8fde-db6965300409"
 E_WORKFLOW = "433d0d7d-ff4a-81f3-a636-eab268361f8b"
 H = {"apikey": K, "authorization": f"Bearer {K}", "content-type": "application/json", "x-slot-key": S}
@@ -45,20 +45,17 @@ def post(path, body, prefer=None):
         return f"ERR {getattr(e, 'code', '')}"
 
 
-def notion_line_time():
-    """The timestamp token of our own survival line, as Notion stores it."""
+def notion_e_line():
+    """The whole `🧪 E…` survival line as Notion stores it (list marker stripped)."""
     try:
-        out = subprocess.run(["notion", "pages", "inspect", NOTION_PAGE], capture_output=True, text=True, timeout=120).stdout
-        d = json.loads(out)
-        md = d.get("data", {}).get("markdown", "")
+        out = subprocess.run(["notion", "pages", "inspect", NOTION_PAGE], capture_output=True, text=True, timeout=150).stdout
+        md = json.loads(out).get("data", {}).get("markdown", "")
     except Exception:
         return None
     for line in md.splitlines():
-        if "E27" in line and "생존" in line:
-            m = re.search(r"(\d\d-\d\d \d\d:\d\d KST 생존)", line)
-            if m:
-                # anchor on our own prefix too, so another slot's identical timestamp can never match
-                return "E27 \\| " + m.group(1)
+        s = line.strip()
+        if s.startswith("- 🧪 E") and "생존" in s:
+            return s[2:].strip()
     return None
 
 
@@ -84,18 +81,19 @@ def main():
 
     ev = post("slot_events", [{"slot": SLOT, "kind": "cycle", "body": body}])
     sv = post("slot_survival?on_conflict=slot",
-              [{"slot": SLOT, "kst": f"{t} KST", "note": f"E27 · {note}"}],
+              [{"slot": SLOT, "kst": f"{t} KST", "note": f"{SLOT_NO} · {note}"}],
               "return=representation,resolution=merge-duplicates")
 
-    old = notion_line_time()
+    old = notion_e_line()
     nt = "notion: line not found"
     if old:
+        new = f"🧪 {SLOT_NO} \\| {t} KST 생존 \\| {note}"
         try:
             r = subprocess.run(["notion", "pages", "edit", NOTION_PAGE,
-                                "--old", old, "--new", f"E27 \\| {t} KST 생존",
+                                "--old", old, "--new", new,
                                 "--write-request-summary", "E 슬롯 생존신고 시각 갱신(5~10분 주기)"],
-                               capture_output=True, text=True, timeout=120)
-            nt = "notion: ok" if '"ok": true' in (r.stdout or "") else f"notion: {r.stdout[-120:]}"
+                               capture_output=True, text=True, timeout=150)
+            nt = "notion: ok" if '"ok": true' in (r.stdout or "") else f"notion: {(r.stdout or '')[-160:]}"
         except Exception as e:
             nt = f"notion: {type(e).__name__}"
 
@@ -103,7 +101,7 @@ def main():
     try:
         r = subprocess.run(["notion", "blocks", "append", E_WORKFLOW, "--markdown", f"- {t} KST {note}",
                             "--write-request-summary", "E 워크플로에 사이클 1줄 기록"],
-                           capture_output=True, text=True, timeout=120)
+                           capture_output=True, text=True, timeout=150)
         wf = "wf: ok" if '"ok": true' in (r.stdout or "") else "wf: failed"
     except Exception:
         wf = "wf: error"

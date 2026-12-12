@@ -79,3 +79,12 @@ Static read of the four in-scope contracts at head `f7346b4`, `grep` sweeps for 
 `tx-sender`, `contract-caller`, and the Clarity semantics check above (SIP-002 + keyword reference). No
 Clarinet run: the repo's baseline needs `@stacks/clarinet-sdk` installed over the network; the trace is
 determined by language semantics, not by VM behaviour.
+
+## Follow-up (E28, same bounty, head `3d5dd24`)
+
+The v2 differential harness in `../e28-ccip028/` checks this exact question from the other side: an
+independent pro-rata model (no shares/index/rescale machinery at all, epoch-aware so a closed epoch's
+leftover is kept out of the next pool) reproduces every member's MIA and STX to **≤1 µMIA / ≤5 µSTX**
+across 10 random operation sequences and a scripted three-rescale walk, with MIA and STX conserved exactly.
+No value moves between members in `mia-rung`, `mia-rung-dispatch` or `ccd015` outside the documented
+`epoch-reserve` last-claimer rule.
