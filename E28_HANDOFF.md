@@ -17,8 +17,9 @@ postings, Hermetica needs main's confirmation because plan rule 4 excludes Immun
 
 ## 0b. State at 11:30 KST (slot still running)
 
-- `🤖 Ext-E-Clarity` (`simsue-labs/ext-e-clarity`): 5-min cron declared, **scheduled runs have not fired yet**
-  (GitHub scheduler lag on a fresh repo); `workflow_dispatch` runs green and the worker writes
+- `🤖 Ext-E-Clarity` (`simsue-labs/ext-e-clarity`): **5-min cron confirmed live** (first `schedule` run
+  11:21 KST, success, after an ~80-minute GitHub scheduler lag on the fresh repo) plus manual
+  `workflow_dispatch`; every run writes
   `slot_survival` / `slot_events(production)` / `slot_tasks` / `dedupe_ledger` correctly. Watch list:
   AIBTC open postings (clarity/audit/stacks/security/citycoins/juice), our 17 entries' statuses,
   PR #885 reviews/comments, and the two `citycoins/ccip028` heads (PR#11 + main) — a moved head creates the
