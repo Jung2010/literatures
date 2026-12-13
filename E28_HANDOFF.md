@@ -15,6 +15,18 @@ revenue estimate after each completed item). `slot_tasks` for 🧪 E has the liv
 `done` (PR #885, mxjgk5iwd audit) and three new `open` rows (harness/replay set, 14:50 window + new
 postings, Hermetica needs main's confirmation because plan rule 4 excludes Immunefi).
 
+## 0b. State at 11:30 KST (slot still running)
+
+- `🤖 Ext-E-Clarity` (`simsue-labs/ext-e-clarity`): 5-min cron declared, **scheduled runs have not fired yet**
+  (GitHub scheduler lag on a fresh repo); `workflow_dispatch` runs green and the worker writes
+  `slot_survival` / `slot_events(production)` / `slot_tasks` / `dedupe_ledger` correctly. Watch list:
+  AIBTC open postings (clarity/audit/stacks/security/citycoins/juice), our 17 entries' statuses,
+  PR #885 reviews/comments, and the two `citycoins/ccip028` heads (PR#11 + main) — a moved head creates the
+  re-audit task with the exact replay-set commands.
+- PR #885: `mergeable_state clean`, `test` success; the one review finding (fee on a fractional vsize at an
+  even input count) is fixed in `cd6dfe0` with a 12-case matrix test, and the reply is posted.
+- Peers were down when this was written: ⚡ B 09:24, 🛡️ A 09:54, 🔥 F 10:03 — E28 reported each to main.
+
 ## 1. AIBTC — state at handoff
 
 - **open 18 · new 0 · our entries 17, all still `open`** (judging 12-15…12-19). Last posting
