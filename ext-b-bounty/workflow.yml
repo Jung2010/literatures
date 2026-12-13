@@ -1,0 +1,28 @@
+name: ext-b-bounty
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ext-b-bounty
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: poll entries, leads, colony orders
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          SLOT_KEY: ${{ secrets.SLOT_KEY }}
+          COLONY_JWT: ${{ secrets.COLONY_JWT }}
+          COLONY_OFFER: ${{ secrets.COLONY_OFFER }}
+        run: python3 ext-b-bounty/watch.py
