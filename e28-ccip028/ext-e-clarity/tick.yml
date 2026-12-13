@@ -1,0 +1,30 @@
+name: ext-e-clarity
+
+# 🤖 Ext-E-Clarity — E28's always-on worker for the Stacks/Clarity audit lane and the OSS PR track.
+# Free GitHub runner, 5-minute cron, writes straight into slot-plane. No credits are spent.
+on:
+  schedule:
+    - cron: "*/5 * * * *"          # every 5 minutes (GitHub's minimum)
+  workflow_dispatch:               # manual tick from the Actions tab or the API
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ext-e-clarity
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: tick
+        env:
+          # The Supabase pair below is the public one every slot uses (it is already in the
+          # public Jung2010/literatures repo). No GitHub token is needed: every source is public.
+          SUPABASE_URL: https://faprpsguqkmcomhynkne.supabase.co
+          SB_KEY: sb_publishable_dS6k56JpEZqV1DEnirzIJQ_Vu3itGyI
+          SLOT_KEY: simsue-slot-2026
+        run: python3 ext/clarity_worker.py
