@@ -7,7 +7,8 @@
 | CCIP-028 PR#11 (`3d5dd24`) re-audit with an **independent pro-rata model** | `e28-ccip028/README.md`, `e28world.mjs`, `e28diff2.mjs`, `e28rescale2.mjs` | no new finding: 10 random runs + a 3-rescale walk agree with the model to ≤1 µMIA / ≤5 µSTX, MIA & STX conserved exactly |
 | **Replay set** for the three accepted findings | `e28-ccip028/e28repros.mjs`, `repros-output-3d5dd24.txt` | R1 dust-refund seat, R2 push re-queue, R3 stale ask after `update-par` — all three **REPRODUCED** at `3d5dd24` |
 | `aibtc-mcp-server` PR **#885** (rune-transfer output sizing) | https://github.com/aibtcdev/aibtc-mcp-server/pull/885 | open, `test` check **success**, 2 files +90/−25, base `10f3e41`; no review yet |
-| tooling | `tools/beat.py` (now writes the `E28` row), `tools/produce.py` (slot-plane `production` + `dedupe_ledger` + mail to 혁준 님) | in use |
+| tooling | `tools/beat.py` (now writes the `E28` row), `tools/produce.py` (slot-plane `production` + `dedupe_ledger` + mail to 혁준 님), `tools/watch_status.py` (AIBTC open/new, entry statuses, PR checks) | in use |
+| **🤖 Ext-E-Clarity** (new external agent) | repo `simsue-labs/ext-e-clarity` (source archived at `e28-ccip028/ext-e-clarity/`) | **running**: 5-min cron + `workflow_dispatch` (run success), writes `slot_survival`/`slot_events(production)`/`slot_tasks`/`dedupe_ledger`, rules in `RULES.md` (no-KYC, coin-only, 5 wallets, dedupe, cross-advice, 5-min cron, survival) |
 
 Two mails were sent to junghuckjun2010@gmail.com (08:4x and 09:0x KST) per the new rule (report + sober
 revenue estimate after each completed item). `slot_tasks` for 🧪 E has the live list: two rows marked
