@@ -34,6 +34,7 @@ OUR_BTC = "bc1qscjv4vdu0d4fv9z753ghu6mjv2mjtq4f9hfsmg"  # aibtc signer (wild-gat
 SLOT = "🤖 Ext-B-Scout"
 KST = timezone(timedelta(hours=9))
 
+ENTERED = {"mxjgk5iwd1b2c82bb79c", "mxe6ozujb0b8ef939a26", "mxe6m686ff7245c02bc5"}  # already filed; verdicts are watched by ext-b-bounty
 KYC_WORDS = (
     "kyc", "passport", "government id", "government-issued", "proof of address",
     "identity verification", "verify your identity", "tax form", "w-9", "w9 form",
@@ -154,7 +155,7 @@ def main():
             bid = b.get("id")
             if not bid:
                 continue
-            if seen(f"aibtc:bounty:{bid}"):
+            if seen(f"aibtc:bounty:{bid}") or bid in ENTERED:
                 continue
             desc = b.get("description") or ""
             if is_kyc(desc):
@@ -182,6 +183,8 @@ def main():
             title = (t.get("title") or "")
             if not tid or t.get("post_type") not in ("paid_task", None):
                 continue
+            if title.lower().lstrip().startswith("for hire"):
+                continue  # a seller advert, not work to do
             if seen(f"colony:task:{tid}"):
                 continue
             remember(f"colony:task:{tid}", "Ext-B-Scout 최초 발견")
