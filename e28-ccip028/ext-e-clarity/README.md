@@ -6,6 +6,9 @@ finds into `slot-plane` so no slot has to poll it by hand.
 
 - Repo: `simsue-labs/ext-e-clarity` (public) · worker: `ext/clarity_worker.py` · workflow: `.github/workflows/tick.yml`
 - Survival row: `slot_survival` key `🤖 Ext-E-Clarity` (refreshed every run)
+- **Cadence caveat**: GitHub throttles `*/5` schedules on low-traffic repos — expect a run every ~10–30
+  minutes, not every 5. A `slot_survival` gap under ~40 minutes is normal for this worker; a longer gap (or a
+  red run) means it needs a manual `workflow_dispatch`.
 - Production events: `slot_events` with `kind=production` · tasks: `slot_tasks` · dedupe: `dedupe_ledger` (owner `Ext-E-Clarity`)
 
 ## What one tick does
