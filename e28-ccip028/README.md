@@ -104,9 +104,11 @@ does that on a fresh simnet, one section per finding, and prints `REPRODUCED` / 
 | R1 | the under-10k dust refund removes a 10,000 MIA rung's seat, and `push` cannot re-seat it (`mxjpalmn`, `mxjskoto`, `mxjubybg`) | REPRODUCED — 1 µSTX cross → `acquired u513`, offer `none`, rung holds 9,999,999,487 µMIA, `push` → `(ok false)` |
 | R2 | a permissionless `push()` re-queues a seated rung behind a same-price regular offer (`mxjhbhq`, `mxjmaf4n`) | REPRODUCED — book order flips from [rung, seller] to [seller, rung] |
 | R3 | `update-par` leaves the seated rung ask stale and the next cross fills it there (`mxjhuagd`) | REPRODUCED — par 199,798 → 199,998 after a 100M MIA burn + `update-par`; the cross still pays the old ask, the member is 1,950,000 µSTX (1.95 STX per 1M MIA) short |
+| R4 | one fill that takes `unfilled-index` from just above `MINT_FLOOR` through the whole rescale band closes the epoch instead of rescaling, parking the leftover in `epoch-reserve` (E26 entry 1) | REPRODUCED — index 1,000,099,998 with 9,999,000,009,985 µMIA pooled, then a fill leaving 9,000 MIA → `epoch` 0→1, `scale` stays 0, 8,999,999,745 µMIA left as the reserve (claims: 9.0018 MIA + 8,990.99 MIA) |
 
 Full output at head `3d5dd24`: `repros-output-3d5dd24.txt`. Run one section with
-`node e28repros.mjs dust|push|par` (substring match on the section name).
+`node e28repros.mjs dust|push|par|roll` (substring match on the section name). Note that `get-state` is
+read-only: call `sync` after a cross before reading an index, or it shows the pre-fill value.
 
 Harness note: `stx-account` for the mining treasury does not move when STX is transferred to it in this
 harness, so R3 raises par by burning MIA (supply down) instead of by funding the treasury.

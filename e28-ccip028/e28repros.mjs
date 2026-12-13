@@ -7,6 +7,8 @@ import { world, M, field, ask, BPS } from './e28world.mjs';
 import { Cl } from '@stacks/transactions';
 
 const out = [];
+const short = (p) => p.slice(0, 6);
+const peopleOf = (w) => [w.X, w.Y, w.Z, w.EXTRA[0], w.EXTRA[1]];
 function rec(name, state, detail) {
   out.push({ name, state, detail });
   console.log(`\n### ${name}: ${state}\n${detail}`);
@@ -88,10 +90,44 @@ async function reproParStale() {
 }
 
 const only = process.argv[2];
-const all = [reproDustSeat, reproPushRequeue, reproParStale];
+const all = [reproDustSeat, reproPushRequeue, reproParStale, reproRollBand];
 for (const f of all) {
   if (only && !f.name.toLowerCase().includes(only.toLowerCase())) continue;
   try { await f(); } catch (e) { rec(f.name, 'ERROR', String(e).slice(0, 400)); }
 }
 console.log('\n--- summary ---');
 for (const r of out) console.log(`${r.state}\t${r.name}`);
+
+// R4: one fill that takes unfilled-index from just above MINT_FLOOR straight through the
+// rescale band (< 1e6) closes the epoch instead of rescaling, leaving the leftover as an
+// epoch reserve that every member must claim separately (E26 entry 1).
+async function reproRollBand() {
+  const w = await world();
+  w.initAll();
+  w.executeVia(w.PROPOSAL);
+  w.advance(500);
+  const R = w.R[250];
+  const line = [];
+  w.call(w.X, R, 'deposit', [Cl.uint(10_000_000n * M)]);
+  const o = w.offer(R);
+  // leave 10,001 MIA: >= RUNG_MIN_DEPOSIT so the offer stays seated, index ~1.0001e9
+  const cut = field(o, 'ustx') * 10_001n * M / field(o, 'amount');
+  w.fill(field(o, 'ustx') - cut);
+  w.call(w.D, R, 'sync');
+  const s1 = w.read(R, 'get-state');
+  line.push(`after fill 1: idx=${field(s1,'unfilled-index')} resting=${field(s1,'resting')} scale=${field(s1,'scale')}`);
+  const w2 = w.call(w.Y, R, 'deposit', [Cl.uint(9_989_000n * M)]);
+  const s2 = w.read(R, 'get-state');
+  line.push(`Y tops the rung to the 10M cap -> ${String(w2).slice(0,60)} idx=${field(s2,'unfilled-index')} resting=${field(s2,'resting')}`);
+  const o2 = w.offer(R);
+  const cut2 = field(o2, 'ustx') * 9_000n * M / field(o2, 'amount');   // leave 9,000 MIA
+  w.fill(field(o2, 'ustx') - cut2);
+  w.call(w.D, R, 'sync');
+  const s3 = w.read(R, 'get-state');
+  const epoch = field(s3, 'epoch'), scale = field(s3, 'scale');
+  line.push(`after fill 2: epoch=${epoch} scale=${scale} idx=${field(s3,'unfilled-index')} resting=${field(s3,'resting')} rungMIA=${w.mia(R)}`);
+  const claims = peopleOf(w).map((p) => `${short(p)}=${field(w.read(R, 'get-position', [Cl.principal(p)]), 'mia')}`);
+  line.push(`claims after the roll: ${claims.join(' ')}`);
+  const repro = epoch === 1n && scale === 0n && w.mia(R) > 8_999n * M;
+  rec('R4 a single fill through the rescale band rolls the epoch and parks the leftover in epoch-reserve', repro ? 'REPRODUCED' : 'FIXED', line.join('\n'));
+}
