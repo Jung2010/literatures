@@ -1,0 +1,23 @@
+import { initSimnet } from '@stacks/clarinet-sdk';
+import { Cl, cvToString } from '@stacks/transactions';
+import fs from 'fs';
+const ROOT='/workspace/e29-faktory'; const src=n=>fs.readFileSync(`${ROOT}/audit/clar/${n}.clar`,'utf8');
+const sim = await initSimnet(`${ROOT}/Clarinet.toml`, true, {});
+const A=sim.getAccounts(), D=A.get('deployer'), U=A.get('wallet_1'), V=A.get('wallet_2');
+sim.deployContract('mock-sbtc',src('mock-sbtc'),{clarityVersion:7},D);
+sim.deployContract('mock-token',src('mock-token'),{clarityVersion:7},D);
+sim.deployContract('pool-sim',src('pool-sim'),{clarityVersion:7},D);
+sim.deployContract('lp-holder',src('lp-holder'),{clarityVersion:7},D);
+const POOL=`${D}.pool-sim`, TOK=`${D}.mock-token`, SB=`${D}.mock-sbtc`, HOLD=`${D}.lp-holder`;
+const call=(w,c,f,a=[])=>{try{return cvToString(sim.callPublicFn(c,f,a,w).result)}catch(e){return 'PANIC:'+String(e.message).slice(0,120)}};
+const read=(c,f,a=[])=>cvToString(sim.callReadOnlyFn(c,f,a,D).result);
+const num=s=>{const m=String(s).match(/u(\d+)/); return m?BigInt(m[1]):null};
+for (const w of [D,U,V]) { call(D,'mock-sbtc','mint',[Cl.uint(50_000_000n),Cl.principal(w)]); call(D,'mock-token','mint',[Cl.uint(50_000_000n),Cl.principal(w)]); }
+console.log('init', call(D,POOL,'initialize-pool',[Cl.contractPrincipal(D,'mock-token'),Cl.stringAscii('faktory-token'),Cl.uint(1_000_000n),Cl.uint(1n),Cl.stringAscii('FAK-LP'),Cl.stringAscii('FAKLP')]));
+console.log('V add 200000', call(V,POOL,'add-liquidity',[Cl.contractPrincipal(D,'mock-token'),Cl.uint(200_000n),Cl.uint(1e9),Cl.uint(1e9)]));
+console.log('V->holder 150000', call(V,POOL,'transfer',[Cl.uint(150_000n),Cl.principal(V),Cl.principal(HOLD),Cl.none()]));
+console.log('holder redeem 150000', call(V,HOLD,'redeem',[Cl.contractPrincipal(D,'mock-token'),Cl.uint(150_000n)]));
+const hs=num(read(SB,'get-balance',[Cl.principal(HOLD)])), ht=num(read(TOK,'get-balance',[Cl.principal(HOLD)]));
+console.log('holder holds', hs, ht);
+console.log('hand-back', call(V,HOLD,'hand-back',[Cl.contractPrincipal(D,'mock-token'),Cl.stringAscii('faktory-token'),Cl.uint(ht),Cl.uint(hs)]));
+console.log('V sbtc', read(SB,'get-balance',[Cl.principal(V)]), 'V tok', read(TOK,'get-balance',[Cl.principal(V)]), 'holder', read(SB,'get-balance',[Cl.principal(HOLD)]), read(TOK,'get-balance',[Cl.principal(HOLD)]));
