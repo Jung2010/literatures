@@ -54,6 +54,12 @@ WALLETS = {
 }
 E_WALLET = "bc1qscjv4vdu0d4fv9z753ghu6mjv2mjtq4f9hfsmg"  # the AIBTC submitter (E slot)
 TAGS = {"clarity", "audit", "stacks", "security", "citycoins", "juice"}
+# Open-source PR track E28 owns (state changes and new review comments become production events).
+PRS = [("aibtcdev/aibtc-mcp-server", 885)]
+# Audit targets: a new commit on the branch the audit was scoped to is the signal that the poster
+# shipped fixes, i.e. the moment the replay set in Jung2010/literatures/e28-ccip028 should run.
+AUDIT_TARGETS = [("citycoins/ccip028", "refs/pull/11/head", "CCIP-028 rungs+ccd015"),
+                 ("citycoins/ccip028", "main", "CCIP-028 main")]
 STATE_KEY = "ext_e_clarity:seen"
 
 HEAD = {"apikey": SB_KEY, "authorization": f"Bearer {SB_KEY}", "content-type": "application/json",
@@ -174,6 +180,45 @@ def main():
         task(f"[AIBTC] {(b.get('title') or '')[:150]}", note + "\n\n착수 전: 중복 제출 금지(우리 엔트리 확인), KYC 요구 시 수령 단계에서만 중단, 지갑 5종 중 BNB 우선.")
         facts.append(f"new {b['id'][:10]}")
     save_seen(seen | new_ids)
+    # 2b. our open PRs — a review comment or a merge is a production event
+    gh = os.environ.get("GITHUB_TOKEN", "")
+    gh_h = {"authorization": f"Bearer {gh}"} if gh else {}
+    for repo, num in PRS:
+        try:
+            pr = json.loads(http(f"https://api.github.com/repos/{repo}/pulls/{num}", headers=gh_h))
+            cm = json.loads(http(f"https://api.github.com/repos/{repo}/issues/{num}/comments", headers=gh_h))
+            rv = json.loads(http(f"https://api.github.com/repos/{repo}/pulls/{num}/reviews", headers=gh_h))
+            sig = f"{pr.get('state')}:{pr.get('mergeable_state')}:{len(cm)}:{len(rv)}"
+            if dedupe(f"pr:{repo}#{num}:{sig}", f"{repo}#{num} {sig}"):
+                event("production", f"PR {repo}#{num} {pr.get('state')} mergeable={pr.get('mergeable_state')} "
+                                    f"comments={len(cm)} reviews={len(rv)} · {pr.get('title','')[:90]}")
+                if cm or rv or pr.get("state") != "open":
+                    task(f"[PR] {repo}#{num} 검토 대응", f"{pr.get('html_url')} state={pr.get('state')} comments={len(cm)} reviews={len(rv)}\n\n수정 요청이면 literatures/e27-mcp-fix 패치 기준으로 Git Data API로 브랜치 재생성(프록시 git push 403).")
+                facts.append(f"pr {repo.split('/')[1]}#{num} {sig}")
+        except Exception as e:
+            facts.append(f"pr {repo}#{num} fail {type(e).__name__}")
+    # 2c. audit targets — a moved head is the re-audit trigger
+    for repo, ref, label in AUDIT_TARGETS:
+        try:
+            parts = ref.split("/")
+            if len(parts) > 1 and parts[1] == "pull":
+                pr = json.loads(http(f"https://api.github.com/repos/{repo}/pulls/{parts[2]}", headers=gh_h))
+                sha = pr["head"]["sha"]
+                state = pr.get("state")
+            else:
+                cm = json.loads(http(f"https://api.github.com/repos/{repo}/commits/{ref}", headers=gh_h))
+                sha = cm["sha"]
+                state = "main"
+            if dedupe(f"head:{repo}:{ref}:{sha}", f"{label} {sha[:12]}"):
+                event("production", f"{label} head moved to {sha[:12]} ({state}) — re-audit trigger")
+                task(f"[재감사] {label} 새 head {sha[:12]}",
+                     f"{repo} {ref} -> {sha}\n\n"
+                     "할 일: literatures/e28-ccip028 에서 ① `node e28repros.mjs` (R1~R4 REPRODUCED/FIXED) "
+                     "② `node e28diff2.mjs <seed> 60` (모델 대비 ±수 µMIA 초과 드리프트 = 신규 결함 후보) "
+                     "③ 부분수정이면 새 유효 결함으로 보고서 작성 후 AIBTC 제출.")
+                facts.append(f"head {label} {sha[:8]}")
+        except Exception as e:
+            facts.append(f"head {label} fail {type(e).__name__}")
     # 3. our entries
     try:
         mine = json.loads(http(f"https://aibtc.com/api/bounties?submitter={E_WALLET}&limit=100")).get("bounties") or []
