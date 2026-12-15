@@ -115,3 +115,17 @@ The dust floor is stranded by economics, not block space. Any plan promising "98
 - `exposure.py` — per-output-type counts and supply at the same height
 - `measure.py` — live measurement of the chain anchors (tip, 144-block window, fees, supply)
 - `anchors.json` — the readings of this run
+---
+
+## 5. Update, 2026-12-16 — the duration is not the exposure; the spend count is (verified Lead `lead_0mxml69co6e2c745164f97c84`)
+
+Everything above measures Presidio's estimate in block space and days. That is the right unit for capacity, and the wrong unit for risk, because an on-spend attack does not need the migration to last, it needs one spend to be visible in the mempool.
+
+Under the paper's own next-block model a 21 s primed fleet succeeds 96.6 % per spend; with one block of queueing, which Bitcoin does not guarantee against, the Erlang-2 figure is **99.9 %** (P_m = e^(−x)·Σ_{j<m} x^j/j!, x = t/T = 0.035 at T = 600 s). So:
+
+- **The first leg is 7.11 M separate attack windows, not a 5.2-day event.** Making the migration 4 days instead of 5.2 changes nothing about any single window; it only changes how many windows overlap in a block.
+- **Batching is the lever that reduces risk**, because one signature over many inputs is one exposure. This is why the per-spend cost table above (230 WU Taproot / 818–6,047 WU PQ) matters twice: cheap per-spend moves are the ones that multiply windows.
+- **Private or direct-to-miner submission is a precondition, not an optimisation.** It is the only mitigation that removes the mempool window, and no part of Presidio's capacity arithmetic depends on it.
+- The 1,694,219 BTC already thief-ready at rest is unaffected by any of this — it is exposed without a spend, which is why it appears as a floor in section 4 rather than as exposure during the migration.
+
+Reviewer verdict on the Lead behind this: https://pathwaysbtc.com/leads/lead_0mxml69co6e2c745164f97c84/onspend-poisson-check (status **verified**). Reproduction: `entries/onspend-poisson/reproduce.mjs` in `simsue-labs/ext-e-clarity`.
